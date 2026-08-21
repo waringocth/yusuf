@@ -145,13 +145,13 @@ export default function Navbar({ hasAnnouncement = false }: NavbarProps) {
           {/* CTA + Mobile toggle */}
           <div className="flex items-center gap-3">
             <a
-              href="tel:+905001234567"
+              href="tel:+905374332141"
               className={`hidden md:flex items-center gap-2 text-sm font-semibold transition-colors ${
                 scrolled ? 'text-slate-700 hover:text-brand-700' : 'text-white/90 hover:text-white'
               }`}
             >
               <Phone className="w-4 h-4" />
-              <span>0500 123 45 67</span>
+              <span>0 (537) 433 21 41</span>
             </a>
 
             <a
@@ -220,9 +220,9 @@ export default function Navbar({ hasAnnouncement = false }: NavbarProps) {
               ))}
             </nav>
             <div className="p-5 border-t border-slate-100 space-y-3">
-              <a href="tel:+905001234567" className="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-50 text-brand-800 font-semibold text-sm">
+              <a href="tel:+905374332141" className="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-50 text-brand-800 font-semibold text-sm">
                 <Phone className="w-4 h-4" />
-                0500 123 45 67
+                0 (537) 433 21 41
               </a>
               <a href="#iletisim" onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center">
                 Rezervasyon Yap

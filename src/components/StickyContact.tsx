@@ -26,7 +26,7 @@ export default function StickyContact() {
         {/* Ping ring */}
         <span className="absolute inset-0 rounded-full bg-green-400 animate-ping opacity-40" />
         <motion.a
-          href="https://wa.me/905001234567"
+          href="https://wa.me/905374332141"
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ scale: 1.1 }}

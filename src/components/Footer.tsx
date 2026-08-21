@@ -51,20 +51,23 @@ export default function Footer() {
               Diyanet onaylı programlarımızla güvenilir rehberiniz.
             </p>
             <div className="space-y-3 text-sm">
-              <a href="tel:+905001234567" className="flex items-center gap-3 hover:text-white transition-colors">
-                <Phone className="w-4 h-4 text-brand-400 shrink-0" />0500 123 45 67
+              <a href="tel:+905374332141" className="flex items-center gap-3 hover:text-white transition-colors">
+                <Phone className="w-4 h-4 text-brand-400 shrink-0" />0 (537) 433 21 41
+              </a>
+              <a href="tel:+905314006775" className="flex items-center gap-3 hover:text-white transition-colors">
+                <Phone className="w-4 h-4 text-brand-400 shrink-0" />0 (531) 400 67 75
               </a>
               <a href="mailto:info@kilincturizm.com" className="flex items-center gap-3 hover:text-white transition-colors">
                 <Mail className="w-4 h-4 text-brand-400 shrink-0" />info@kilincturizm.com
               </a>
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
-                <span>Bağcılar Mah. Atatürk Cad. No:12, Bağcılar / İstanbul</span>
+                <span>Reyhan mh. Fevzi Çakmak cd. Suya İşhanı No:2 D:301 Osmangazi/Bursa</span>
               </div>
             </div>
             {/* Social icons */}
             <div className="flex gap-3 mt-6">
-              <a href="#" aria-label="Instagram" className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:bg-white/10 hover:text-pink-400 transition-colors">
+              <a href="https://instagram.com/kilinc.turizm" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:bg-white/10 hover:text-pink-400 transition-colors">
                 <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
                 </svg>

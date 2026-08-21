@@ -142,7 +142,7 @@ export default function FeaturedTours({ initialTours = [] }: { initialTours?: To
                   className="card group flex flex-col overflow-hidden cursor-pointer"
                 >
                   {/* Image */}
-                  <div className="relative h-52 overflow-hidden">
+                  <Link href={`/program/${tour.slug}`} className="relative h-52 overflow-hidden block">
                     <Image
                       src={tour.image}
                       alt={tour.title}
@@ -165,13 +165,13 @@ export default function FeaturedTours({ initialTours = [] }: { initialTours?: To
                     <span className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-brand-700 text-xs font-semibold px-3 py-1 rounded-full">
                       {tour.category === 'hac' ? 'Hac' : tour.category === 'umre' ? 'Umre' : tour.category}
                     </span>
-                  </div>
+                  </Link>
 
                   {/* Body */}
                   <div className="flex flex-col flex-1 p-6">
-                    <h3 className="card-title text-lg mb-3 group-hover:text-brand-700 transition-colors">
+                    <Link href={`/program/${tour.slug}`} className="card-title text-lg mb-3 group-hover:text-brand-700 transition-colors block hover:text-brand-700">
                       {tour.title}
-                    </h3>
+                    </Link>
 
                     {/* Meta */}
                     <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-500 mb-4">
