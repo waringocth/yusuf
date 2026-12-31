@@ -3,8 +3,9 @@
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 
+const LEGACY_TEXT = 'Temmuz 2026 Umre Kayıtları Başladı — Sınırlı Kontenjan!';
 const DEFAULT_ANNOUNCEMENT = {
-  text: 'Temmuz 2026 Umre Kayıtları Başladı — Sınırlı Kontenjan!',
+  text: '2027 Ramazan ve Şevval Umresi • Şevval’de ilk 30 kişiye özel erken kayıt fiyatları',
   isActive: true,
   bgColor: '#1d5dd5',
   textColor: '#ffffff',
@@ -16,7 +17,9 @@ export async function getAnnouncement() {
     if (!announcement) {
       announcement = await prisma.announcement.create({ data: DEFAULT_ANNOUNCEMENT });
     }
-    return announcement;
+    return announcement.text === LEGACY_TEXT
+      ? { ...announcement, text: DEFAULT_ANNOUNCEMENT.text }
+      : announcement;
   } catch (error) {
     console.error('Failed to fetch announcement:', error);
     return null;

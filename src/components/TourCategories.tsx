@@ -48,7 +48,7 @@ export default function TourCategories() {
           {tourCategories.map((cat) => (
             <motion.a
               key={cat.id}
-              href="#turlar"
+              href={cat.id === 'umre' ? '/?category=umre#turlar' : '#turlar'}
               variants={cardVariants}
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
               className="group relative rounded-2xl overflow-hidden h-64 cursor-pointer block"
@@ -69,12 +69,12 @@ export default function TourCategories() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="text-xs font-semibold text-white/60 uppercase tracking-wide">
-                      {cat.count} tur mevcut
+                      {cat.id === 'umre' ? 'Ramazan ve Şevval 2027' : cat.count + ' tur mevcut'}
                     </span>
                     <h3 className="font-display text-xl font-bold text-white mt-1 leading-snug">
                       {cat.label}
                     </h3>
-                    <p className="text-white/70 text-xs mt-1">{cat.fromPrice}</p>
+                    <p className="text-white/70 text-xs mt-1">{cat.id === 'umre' ? 'Başlangıç fiyatları • Şevval 1.400 $ • Ramazan 1.650 $' : cat.fromPrice}</p>
                   </div>
                   <div className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:bg-white/30 transition-colors mt-1">
                     <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-0.5 transition-transform" />
