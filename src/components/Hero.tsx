@@ -144,7 +144,7 @@ export default function Hero() {
             variants={itemVariants}
             className="text-white/80 text-lg sm:text-xl leading-relaxed max-w-2xl mb-10"
           >
-            Ramazan’ın son 15 günü, 38 veya 40 günlük Ramazan programı ve Bursa hareketli Şevval Umresi için oda fiyatlarını karşılaştırın.
+            Bursa hareketli Ramazan ve Şevval umrelerinin oda fiyatlarını karşılaştırın. İstanbul’daki havalimanına gidiş-dönüş transferi fiyata dahil.
           </motion.p>
 
           {/* Trust badges row */}

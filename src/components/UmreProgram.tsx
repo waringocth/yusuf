@@ -15,7 +15,7 @@ export function ProgramCard({ program }: { program: Program }) {
       <Image src={program.poster} alt={program.title + ' afişi'} width={program.width} height={program.height}
         sizes="(min-width: 768px) 190px, 32vw" className="w-1/3 h-auto rounded-xl shadow-sm" />
       <div className="flex flex-col items-start gap-2 py-2">
-        <span className="text-brand-700 bg-brand-50 rounded-full px-3 py-1 text-xs font-bold">{program.offer ? 'Bursa hareketli' : 'İki süre seçeneği'}</span>
+        <span className="text-brand-700 bg-brand-50 rounded-full px-3 py-1 text-xs font-bold">Bursa hareketli</span>
         <h3 className="card-title text-xl sm:text-2xl group-hover:text-brand-700">{program.title} 2027</h3>
         {program.packages.map(pkg => (
           <div key={pkg.name} className="text-sm text-slate-600">
@@ -71,7 +71,7 @@ export default function UmreProgram({ program }: { program: Program }) {
               ))}
             </div>
             <p className="mt-2 text-sm text-white/95">
-              {program.offer ? '4 kişilik odada kişi başı erken kayıt fiyatı. İlk 30 kişiye özel, güncel fiyatı sorunuz.' : '4 kişilik odada kişi başı başlangıç fiyatları.'}
+              {program.offer ? '4 kişilik odada kişi başı erken kayıt fiyatı. 31 Ocak 2027’ye kadar ilk 30 kişiye özel.' : '4 kişilik odada kişi başı başlangıç fiyatları.'}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3 text-sm font-semibold">
               <a href="#fiyatlar" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-3 text-brand-900">Oda fiyatları <ArrowRight size={16} /></a>
@@ -84,6 +84,7 @@ export default function UmreProgram({ program }: { program: Program }) {
           <div className="lg:col-span-7 space-y-9">
             <section id="fiyatlar" className="scroll-mt-24 rounded-3xl bg-white shadow-xl shadow-slate-200/60 p-4 sm:p-8">
               <h2 className="card-title text-2xl sm:text-3xl">Oda seçenekleri ve fiyatlar</h2>
+              <p className="mt-2 text-sm text-slate-600">Program başına kontenjan 55 kişidir.</p>
               {program.offer && <p className="mt-4 rounded-xl bg-brand-50 text-brand-800 p-3 text-sm font-semibold">{program.offer}</p>}
               <table className="w-full mt-6 text-left tabular-nums text-sm sm:text-base">
                 <thead className="text-brand-800 bg-brand-50">
@@ -117,11 +118,13 @@ export default function UmreProgram({ program }: { program: Program }) {
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl bg-white border border-slate-200 p-5">
                   <h3 className="flex items-center gap-2 font-bold text-brand-800"><Plane size={19} /> İstanbul’dan uçuş</h3>
-                  <p className="mt-3 text-sm leading-6">İstanbul Havalimanı veya Sabiha Gökçen Havalimanı’ndan hareket edilecek. Havayolu seçenekleri Türk Hava Yolları, AJet ve Pegasus.</p>
+                  <p className="mt-3 text-sm leading-6">Bursa’dan hareket ediyoruz. İstanbul Havalimanı veya Sabiha Gökçen Havalimanı’na gidiş-dönüş transferi fiyata dahildir.</p>
+                  <p className="mt-2 text-sm leading-6">Uçuş seçenekleri Türk Hava Yolları, AJet ve Pegasus.</p>
                   <p className="mt-2 text-sm font-semibold text-slate-700">Gidiş ve dönüş tarihleri henüz kesinleşmedi.</p>
                 </div>
                 <div className="rounded-2xl bg-white border border-slate-200 p-5">
                   <h3 className="flex items-center gap-2 font-bold text-brand-800"><MapPin size={19} /> Mekke ve Medine</h3>
+                  <p className="mt-3 text-sm leading-6">Her programda <strong>3 gün Medine’de</strong>, kalan günlerde Mekke’de konaklayacaksınız.</p>
                   <p className="mt-3 text-sm leading-6">
                     <strong>Mekke</strong> · {program.slug === 'ramazan-umresi'
                       ? <>Kuzey Aziziye’deki <strong>Wahat Alriffa Hotel</strong>, Mescid-i Haram’a <strong>2 km</strong> uzaklıktadır. Servis hizmeti pakete dahildir.</>
@@ -138,7 +141,23 @@ export default function UmreProgram({ program }: { program: Program }) {
                 {program.features.map(item => <li key={item} className="flex gap-3 items-start text-sm leading-6 text-slate-700">
                   <span className="rounded-full bg-brand-100 text-brand-700 p-1 shrink-0"><Check size={16} /></span>{item}</li>)}
               </ul>
-              <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-950"><strong>Ek ücretler</strong> • Program dışındaki ekstra geziler ayrıca ücretlendirilir.</p>
+            </section>
+            <section className="px-1">
+              <h2 className="card-title text-2xl sm:text-3xl">Fiyata dahil ziyaretler</h2>
+              <dl className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">
+                <div className="py-4 sm:grid sm:grid-cols-[7rem_1fr]">
+                  <dt className="font-bold text-brand-800">Mekke</dt>
+                  <dd className="mt-1 text-sm leading-6 sm:mt-0">Arafat, Mina, Müzdelife, Nur Dağı (Hira), Cin Mescidi ve Cennetü’l-Muallâ.</dd>
+                </div>
+                <div className="py-4 sm:grid sm:grid-cols-[7rem_1fr]">
+                  <dt className="font-bold text-brand-800">Medine</dt>
+                  <dd className="mt-1 text-sm leading-6 sm:mt-0">Kıbleteyn Mescidi ve Kubâ Mescidi.</dd>
+                </div>
+              </dl>
+              <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
+                <strong>Cidde gezisi isteğe bağlıdır ve ayrıca ücretlendirilir.</strong> Program dışındaki ekstra geziler paket fiyatına dahil değildir.
+                {program.slug === 'sevval-umresi' && ' Taif gezisinin ücret durumunu ofisimizden öğrenebilirsiniz.'}
+              </p>
             </section>
             <section id="sss" className="scroll-mt-24 px-1">
               <h2 className="card-title text-2xl sm:text-3xl">Sıkça sorulan sorular</h2>
