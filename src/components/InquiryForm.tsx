@@ -6,10 +6,11 @@ import { Send, User, Phone, Mail, MessageSquare, Loader2, CheckCircle } from 'lu
 import { createInquiry } from '@/app/actions/inquiry';
 
 interface InquiryFormProps {
-  tourId: number;
+  tourId?: number;
+  programTitle?: string;
 }
 
-export default function InquiryForm({ tourId }: InquiryFormProps) {
+export default function InquiryForm({ tourId, programTitle }: InquiryFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
@@ -30,6 +31,7 @@ export default function InquiryForm({ tourId }: InquiryFormProps) {
       const res = await createInquiry({
         tourId,
         ...formData,
+        message: programTitle ? [programTitle, formData.message].join('\n') : formData.message,
       });
 
       if (res.success) {

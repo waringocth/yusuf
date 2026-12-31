@@ -7,6 +7,8 @@ import { CheckCircle2, Send, Phone, Mail, MapPin, Clock, Loader2 } from 'lucide-
 import { createInquiry } from '@/app/actions/inquiry';
 
 const tourOptions = [
+  'Ramazan Umresi 2027 – Son 15 gün', 'Ramazan Umresi 2027 – 38 veya 40 gün',
+  'Şevval Umresi 2027 – 15 gün 14 gece',
   'Ekonomik Umre Paketi','Gümüş Umre Paketi','Altın Umre Paketi','Platin Umre Paketi',
   'Hac Programı 2026','Yurtiçi Tur','Yurtdışı Tur','Balkan Turu','Kültür Turu','Butik / Kurumsal Umre',
 ];

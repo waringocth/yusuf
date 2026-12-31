@@ -1,3 +1,5 @@
+import { programs } from '@/data/umre';
+import UmreProgram from '@/components/UmreProgram';
 import { getTourBySlug, getTours } from '@/app/actions/tour';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -17,6 +19,14 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const program = programs.find(p => p.slug === slug);
+  if (program) {
+    const title = program.title + ' 2027 | Program ve Oda Fiyatları';
+    return { title, description: program.summary, openGraph: {
+      title, description: program.summary,
+      images: program.poster ? ['https://www.kilincturizm.com' + program.poster] : [],
+    } };
+  }
   const tour = await getTourBySlug(slug);
 
   if (!tour) {
@@ -39,6 +49,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProgramDetail({ params }: PageProps) {
   const { slug } = await params;
+  const program = programs.find(p => p.slug === slug);
+  if (program) return <UmreProgram program={program} />;
   const tourResponse = await getTourBySlug(slug);
 
   if (!tourResponse) {

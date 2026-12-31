@@ -8,9 +8,9 @@ export const metadata: Metadata = {
     template: '%s | Kılınç Turizm',
   },
   description:
-    'Kılınç Turizm, 33 yıllık deneyim ve Diyanet onaylı programlarıyla Hac, Umre, yurt içi ve yurt dışı kültür turlarında tam hizmet, tam ibadet sunuyor. Temmuz 2026 umre kayıtları başladı.',
+    'Kılınç Turizm, 33 yıllık deneyim ve Diyanet onaylı programlarıyla Hac, Umre, yurt içi ve yurt dışı kültür turlarında tam hizmet, tam ibadet sunuyor. 2027 Ramazan ve Şevval umresi programlarını ve oda fiyatlarını inceleyin.',
   keywords: [
-    'Umre', 'Hac', 'Kılınç Turizm', 'Temmuz Umre', 'Diyanet Onaylı Umre',
+    'Umre', 'Hac', 'Kılınç Turizm', 'Ramazan Umresi 2027', 'Şevval Umresi 2027', 'Diyanet Onaylı Umre',
     'Umre Fiyatları', 'Kültür Turu', 'Balkan Turu', 'Hac Programı 2026',
   ],
   openGraph: {

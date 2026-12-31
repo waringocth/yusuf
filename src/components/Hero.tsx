@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { programs } from '@/data/umre';
 import Image from 'next/image';
 import type { Variants } from 'framer-motion';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -30,10 +31,9 @@ const destinationMap: Record<string, string> = {
   'Ortadoğu Turu': 'yurtdisi',
 };
 
-const months = [
-  'Nisan 2026', 'Mayıs 2026', 'Haziran 2026', 'Temmuz 2026',
-  'Ağustos 2026', 'Eylül 2026', 'Ekim 2026', 'Kasım 2026',
-];
+const months = [...programs.map(p => p.period), ...Array.from({ length: 12 }, (_, i) =>
+  new Date(2027, i, 1).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' })
+)];
 
 const trustBadges = [
   { icon: ShieldCheck, label: 'Diyanet Onaylı', color: 'text-emerald-600' },
@@ -133,9 +133,9 @@ export default function Hero() {
             variants={itemVariants}
             className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight mb-6"
           >
-            Kutsal Topraklara{' '}
+            2027 Ramazan ve{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-blue-200">
-              Güvenli Yolculuk
+              Şevval Umresi
             </span>
           </motion.h1>
 
@@ -144,8 +144,7 @@ export default function Hero() {
             variants={itemVariants}
             className="text-white/80 text-lg sm:text-xl leading-relaxed max-w-2xl mb-10"
           >
-            33 yıllık deneyim ve Diyanet onayıyla; Hac, Umre ve Kültür turlarında tam hizmet, tam ibadet.
-            Her yolculuk özenle planlanır, her anınız bereketli geçer.
+            Ramazan’ın son 15 günü, 38 veya 40 günlük Ramazan programı ve Bursa hareketli Şevval Umresi için oda fiyatlarını karşılaştırın.
           </motion.p>
 
           {/* Trust badges row */}
@@ -200,7 +199,7 @@ export default function Hero() {
                     onChange={(e) => setMonth(e.target.value)}
                     className="w-full text-xs sm:text-sm font-medium text-slate-700 bg-transparent appearance-none outline-none cursor-pointer pr-4"
                   >
-                    <option value="">Ay...</option>
+                    <option value="">Ay veya dönem</option>
                     {months.map((m) => (
                       <option key={m} value={m}>{m}</option>
                     ))}
@@ -247,6 +246,11 @@ export default function Hero() {
 
           {/* Quick links */}
           <motion.div variants={itemVariants} className="mt-6 flex flex-wrap gap-3">
+            {programs.map(p => (
+              <a key={p.slug} href={'/program/' + p.slug} className="inline-flex items-center gap-2 font-semibold text-amber-200 hover:underline">
+                <ArrowRight size={16} />{p.title}
+              </a>
+            ))}
             {['Umre Turları', 'Hac Programı', 'Balkan Turları', 'Kültür Turları'].map((tag) => (
               <a
                 key={tag}

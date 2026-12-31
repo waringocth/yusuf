@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { programs } from '@/data/umre';
+import { ProgramCard } from './UmreProgram';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -60,6 +62,11 @@ export default function FeaturedTours({ initialTours = [] }: { initialTours?: To
     const paxNum = parseInt(urlPax, 10);
     filtered = filtered.filter((t) => t.seats >= paxNum);
   }
+
+  const category = urlCategory || activeFilter;
+  const seasonal = programs.filter(p =>
+    (category === 'tumu' || category === 'umre') && (!urlDate || p.period === urlDate)
+  );
 
   const clearFilters = () => {
     router.push('/#turlar');
@@ -121,6 +128,15 @@ export default function FeaturedTours({ initialTours = [] }: { initialTours?: To
               </button>
             ))}
           </motion.div>
+        )}
+
+        {seasonal.length > 0 && (
+          <div className="mb-8">
+            <div className="grid gap-5 md:grid-cols-2">
+              {seasonal.map(p => <ProgramCard key={p.slug} program={p} />)}
+            </div>
+            {urlPax && <p className="mt-3 text-sm text-slate-600">Ramazan ve Şevval programlarında {urlPax} kişilik müsaitlik için lütfen ofisimizi arayın.</p>}
+          </div>
         )}
 
         {/* Tours Grid */}
@@ -235,7 +251,7 @@ export default function FeaturedTours({ initialTours = [] }: { initialTours?: To
                 </motion.article>
               ))}
             </motion.div>
-          ) : (
+          ) : seasonal.length ? null : (
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

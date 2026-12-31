@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { programs } from '@/data/umre';
 import prisma from '@/lib/prisma';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -37,5 +38,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  return [...staticUrls, ...tourUrls];
+  return [...staticUrls, ...tourUrls, ...programs.map(p => ({ url: baseUrl + '/program/' + p.slug }))];
 }
