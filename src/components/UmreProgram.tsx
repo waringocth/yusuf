@@ -1,84 +1,123 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check, Phone } from 'lucide-react';
+import { ArrowRight, Check, Phone, MessageCircle, Plane, Expand, ChevronRight, Users, MapPin } from 'lucide-react';
 import { type Program, usd } from '@/data/umre';
 import InquiryForm from './InquiryForm';
+import Navbar from './Navbar';
+import Footer from './Footer';
+import StickyContact from './StickyContact';
 
 export function ProgramCard({ program }: { program: Program }) {
   return (
     <Link href={'/program/' + program.slug}
-      className="group flex rounded-3xl overflow-hidden bg-slate-950 text-white shadow-md hover:shadow-xl transition-shadow">
-      {program.poster && (
-        <div className="relative w-[35%] shrink-0 bg-slate-100">
-          <Image src={program.poster} alt={program.title + ' afişi'} fill sizes="(min-width: 768px) 210px, 35vw" className="object-contain" />
-        </div>
-      )}
-      <div className="flex flex-col p-4 sm:p-7 gap-3">
-        <span className="text-amber-200 text-xs font-bold tracking-wider">{program.offer ? '2027 • BURSA HAREKETLİ' : '2027 • İKİ PROGRAM'}</span>
-        <h3 className="font-display text-2xl font-bold text-white">{program.title}</h3>
+      className="card group flex items-center gap-4 sm:gap-6 p-3 sm:p-5 border border-slate-100 hover:-translate-y-1">
+      <Image src={program.poster} alt={program.title + ' afişi'} width={program.width} height={program.height}
+        sizes="(min-width: 768px) 190px, 32vw" className="w-1/3 h-auto rounded-xl shadow-sm" />
+      <div className="flex flex-col items-start gap-2 py-2">
+        <span className="text-brand-700 bg-brand-50 rounded-full px-3 py-1 text-xs font-bold">{program.offer ? 'Bursa hareketli' : 'İki süre seçeneği'}</span>
+        <h3 className="card-title text-xl sm:text-2xl group-hover:text-brand-700">{program.title} 2027</h3>
         {program.packages.map(pkg => (
-          <div key={pkg.name} className="text-sm text-slate-200">
+          <div key={pkg.name} className="text-sm text-slate-600">
             {pkg.name}
-            <strong className="block text-white text-lg">{usd(pkg.prices[0])} ve üzeri</strong>
+            <strong className="block text-brand-700 text-lg">{usd(pkg.prices[0])} ve üzeri</strong>
           </div>
         ))}
-        {program.offer && <p className="text-sm text-slate-200">{program.offer}</p>}
-        <span className="mt-auto flex items-center gap-2 text-sky-200 text-sm font-semibold">Oda fiyatlarını gör <ArrowRight size={16} /></span>
+        {program.offer && <p className="text-xs text-slate-600">{program.offer}</p>}
+        <span className="flex items-center gap-2 text-brand-700 text-sm font-bold mt-1">Programı incele <ArrowRight size={16} /></span>
       </div>
     </Link>
   );
 }
 
 export default function UmreProgram({ program }: { program: Program }) {
+  const whatsapp = 'https://wa.me/905374332141?text=' + encodeURIComponent(
+    'Merhaba, 2027 ' + program.title + ' için müsaitlik ve oda fiyatları hakkında bilgi alabilir miyim?'
+  );
+  const cover = program.slug === 'ramazan-umresi' ? '/kabe.png'
+    : 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=85&w=2000&auto=format&fit=crop';
+
   return (
-    <main className="min-h-screen bg-slate-50 pb-16 text-slate-800">
-      <header className="bg-slate-950 text-white">
-        <div className="max-w-6xl mx-auto px-5 py-9">
-          <Link href="/#turlar" className="inline-flex gap-2 items-center text-sky-200"><ArrowLeft size={16} /> Kılınç Turizm • Tüm turlar</Link>
-          <h1 className="font-display font-bold text-4xl sm:text-5xl text-white mt-8">{program.title} 2027</h1>
-          <p className="mt-4 max-w-2xl text-lg text-slate-200">{program.summary}</p>
-        </div>
-      </header>
-      <div className="max-w-6xl mx-auto px-4 mt-8 grid lg:grid-cols-2 gap-8 items-start">
-        <div className="space-y-6">
-          <section className="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200">
-            <h2 className="font-display text-2xl font-bold">Oda seçenekleri ve fiyatlar</h2>
-            {program.offer && <p className="mt-4 rounded-xl bg-amber-50 p-3 font-semibold text-amber-900">{program.offer}</p>}
-            {program.packages.map(pkg => (
-              <table key={pkg.name} className="w-full mt-5 text-left tabular-nums">
-                <caption className="text-left font-bold text-brand-700 bg-brand-50 rounded-lg p-3">{pkg.name}</caption>
-                <tbody>{pkg.prices.map((price,i) => (
-                  <tr key={price} className="border-b border-slate-100">
-                    <th scope="row" className="p-3 font-medium">{4-i} kişilik oda</th>
-                    <td className="p-3 text-right text-lg font-bold">{usd(price)}</td>
-                  </tr>
-                ))}</tbody>
-              </table>
-            ))}
-            <p className="mt-4 text-sm text-slate-600">{program.note}</p>
-            <div className="mt-5 flex flex-wrap gap-4 items-center">
-              <a href="#iletisim" className="btn-primary">Bilgi Talep Et</a>
-              <a href="tel:+905374332141" className="flex items-center gap-2 font-semibold"><Phone size={17} />0537 433 21 41</a>
+    <>
+      <Navbar />
+      <main className="bg-slate-50 pb-16">
+        <header className="relative isolate overflow-hidden bg-brand-950 text-white">
+          <Image src={cover} alt="" fill priority sizes="100vw" className="object-cover object-center -z-20" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-900/30" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/65 via-transparent to-brand-950/40" />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-40 pb-24 sm:pb-28">
+            <nav aria-label="Sayfa yolu" className="flex items-center gap-2 text-sm text-white/90 mb-6">
+              <Link href="/" className="hover:underline">Ana Sayfa</Link><ChevronRight size={14} />
+              <Link href="/?category=umre#turlar" className="hover:underline">Umre Turları</Link>
+            </nav>
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
+              {program.title} <span className="text-sky-200">2027</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-white/90 leading-relaxed sm:text-lg">{program.summary}</p>
+            <div className="mt-6 flex gap-4 flex-wrap text-sm font-semibold">
+              <span className="flex items-center gap-2"><MapPin size={17} className="text-sky-200" />Mekke ve Medine</span>
+              <a href="#iletisim" className="flex items-center gap-2 hover:underline">Bilgi talep et <ArrowRight size={16} /></a>
             </div>
-          </section>
-          <section className="px-2">
-            <h2 className="font-display text-2xl font-bold">Program detayları</h2>
-            <ul className="space-y-2 my-4">
-              {program.features.map(item => <li key={item} className="flex gap-2"><Check className="shrink-0 text-teal-700 mt-1" size={17} />{item}</li>)}
-            </ul>
-            <p>Uçuş seçenekleri arasında Türk Hava Yolları, Pegasus ve AJet bulunuyor.</p>
-          </section>
-        </div>
-        <div className="space-y-6">
-          {program.poster && (
-            <a className="block text-center font-semibold text-brand-700" href={program.poster} target="_blank" rel="noopener noreferrer">
-              <Image src={program.poster} alt={program.title + ' programı ve oda fiyatları'} width={program.width} height={program.height} className="w-full h-auto mb-2 rounded-2xl" unoptimized />
-              Afişi tam boy aç
+          </div>
+        </header>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 grid lg:grid-cols-12 gap-7 items-start">
+          <div className="lg:col-span-7 space-y-9">
+            <section className="rounded-3xl bg-white shadow-xl shadow-slate-200/60 p-4 sm:p-8">
+              <h2 className="card-title text-2xl sm:text-3xl">Oda seçenekleri ve fiyatlar</h2>
+              {program.offer && <p className="mt-4 rounded-xl bg-brand-50 text-brand-800 p-3 text-sm font-semibold">{program.offer}</p>}
+              <table className="w-full mt-6 text-left tabular-nums text-sm sm:text-base">
+                <thead className="text-brand-800 bg-brand-50">
+                  <tr>
+                    <th scope="col" className="rounded-l-xl px-2 sm:px-4 py-4">Oda tipi</th>
+                    {program.packages.map(pkg => <th key={pkg.name} scope="col" className="last:rounded-r-xl px-2 sm:px-4 py-4 text-right">{pkg.name}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[4,3,2].map((count,i) => (
+                    <tr key={count} className="border-b border-slate-100">
+                      <th scope="row" className="px-2 sm:px-4 py-5 font-medium text-slate-600 whitespace-nowrap">
+                        <Users size={18} className="hidden sm:inline mr-2 text-brand-600" />{count} kişilik
+                      </th>
+                      {program.packages.map(pkg => <td key={pkg.name} className="text-right whitespace-nowrap px-2 sm:px-4 text-base sm:text-xl font-extrabold text-brand-700">{usd(pkg.prices[i])}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-4 text-sm leading-relaxed text-slate-500">{program.note}</p>
+              <div className="mt-6 grid sm:grid-cols-2 gap-3">
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-green-700 hover:bg-green-800 text-white font-bold text-sm px-4 py-3.5 transition-colors">
+                  <MessageCircle size={20} /> WhatsApp’tan yazın
+                </a>
+                <a href="tel:+905374332141" className="btn-outline justify-center"><Phone size={17} />0537 433 21 41</a>
+              </div>
+            </section>
+            <section className="px-2">
+              <h2 className="card-title text-2xl sm:text-3xl">Program detayları</h2>
+              <ul className="grid sm:grid-cols-2 gap-4 my-6">
+                {program.features.map(item => <li key={item} className="flex gap-3 items-start text-sm leading-6 text-slate-700">
+                  <span className="rounded-full bg-brand-100 text-brand-700 p-1 shrink-0"><Check size={16} /></span>{item}</li>)}
+              </ul>
+              <p className="flex gap-3 items-center border-t border-slate-200 pt-5 text-sm text-slate-600">
+                <Plane className="text-brand-700 shrink-0" size={20} /> Uçuş seçenekleri arasında Türk Hava Yolları, Pegasus ve AJet bulunuyor.
+              </p>
+            </section>
+            <div className="[&>div]:scroll-mt-28">
+              <InquiryForm programTitle={program.title + ' 2027'} />
+            </div>
+          </div>
+          <aside className="lg:col-span-5 bg-white rounded-3xl shadow-lg p-3 sm:p-4">
+            <a className="block group" href={program.poster} target="_blank" rel="noopener noreferrer">
+              <Image src={program.poster} alt={program.title + ' programı ve oda fiyatları'} width={program.width} height={program.height}
+                className="w-full h-auto rounded-2xl" unoptimized />
+              <span className="flex items-center justify-center gap-2 text-sm font-bold text-brand-700 pt-4 pb-1 group-hover:underline">
+                <Expand size={16} /> Afişi tam boy aç
+              </span>
             </a>
-          )}
-          <InquiryForm programTitle={program.title + ' 2027'} />
+          </aside>
         </div>
-      </div>
-    </main>
+      </main>
+      <Footer />
+      <StickyContact href={whatsapp} />
+    </>
   );
 }

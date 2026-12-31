@@ -9,28 +9,28 @@ import { Phone, Menu, X, ChevronDown } from 'lucide-react';
 const navLinks = [
   {
     label: 'Hac & Umre',
-    href: '#tur-kategorileri',
+    href: '/#tur-kategorileri',
     dropdown: [
-      { label: 'Umre Turları', href: '#turlar' },
-      { label: 'Hac Programları', href: '#turlar' },
-      { label: 'Ekonomik Paket', href: '#turlar' },
-      { label: 'Gümüş Paket', href: '#turlar' },
-      { label: 'Altın Paket', href: '#turlar' },
-      { label: 'Platin Paket', href: '#turlar' },
+      { label: 'Umre Turları', href: '/#turlar' },
+      { label: 'Hac Programları', href: '/#turlar' },
+      { label: 'Ekonomik Paket', href: '/#turlar' },
+      { label: 'Gümüş Paket', href: '/#turlar' },
+      { label: 'Altın Paket', href: '/#turlar' },
+      { label: 'Platin Paket', href: '/#turlar' },
     ],
   },
   {
     label: 'Turlar',
-    href: '#turlar',
+    href: '/#turlar',
     dropdown: [
-      { label: 'Yurtiçi Turlar', href: '#turlar' },
-      { label: 'Yurtdışı Turlar', href: '#turlar' },
-      { label: 'Balkan Turları', href: '#turlar' },
-      { label: 'Kültür Turları', href: '#turlar' },
+      { label: 'Yurtiçi Turlar', href: '/#turlar' },
+      { label: 'Yurtdışı Turlar', href: '/#turlar' },
+      { label: 'Balkan Turları', href: '/#turlar' },
+      { label: 'Kültür Turları', href: '/#turlar' },
     ],
   },
-  { label: 'Hizmetlerimiz', href: '#hizmetler' },
-  { label: 'Hakkımızda', href: '#hakkimizda' },
+  { label: 'Hizmetlerimiz', href: '/#hizmetler' },
+  { label: 'Hakkımızda', href: '/#hakkimizda' },
   { label: 'İletişim', href: '#iletisim' },
 ];
 

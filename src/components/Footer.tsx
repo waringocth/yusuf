@@ -3,12 +3,12 @@ import { Phone, Mail, MapPin } from 'lucide-react';
 
 const footerLinks = {
   hizmetler: [
-    { label: 'Umre Turları', href: '#turlar' },
-    { label: 'Hac Programları', href: '#turlar' },
-    { label: 'Yurtiçi Turlar', href: '#turlar' },
-    { label: 'Yurtdışı Turlar', href: '#turlar' },
-    { label: 'Balkan Turları', href: '#turlar' },
-    { label: 'Kültür Turları', href: '#turlar' },
+    { label: 'Umre Turları', href: '/#turlar' },
+    { label: 'Hac Programları', href: '/#turlar' },
+    { label: 'Yurtiçi Turlar', href: '/#turlar' },
+    { label: 'Yurtdışı Turlar', href: '/#turlar' },
+    { label: 'Balkan Turları', href: '/#turlar' },
+    { label: 'Kültür Turları', href: '/#turlar' },
   ],
   paketler: [
     { label: 'Ekonomik Umre Paketi', href: '#' },
@@ -19,7 +19,7 @@ const footerLinks = {
     { label: 'Kurumsal Umre', href: '#' },
   ],
   kurumsal: [
-    { label: 'Hakkımızda', href: '#hakkimizda' },
+    { label: 'Hakkımızda', href: '/#hakkimizda' },
     { label: 'SSS', href: '#' },
     { label: 'KVKK Politikamız', href: '#' },
     { label: 'Umre Nedir?', href: '#' },
