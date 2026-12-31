@@ -165,7 +165,7 @@ export default function InquiryForm({ tourId, programTitle }: InquiryFormProps) 
               )}
             </button>
             <p className="text-center text-slate-400 text-xs mt-4">
-              Ön kayıt oluşturmak için hiçbir ücret talep edilmez.
+              {programTitle ? 'Bilgi talebiniz ücretsizdir. Formu göndermek kesin kayıt oluşturmaz.' : 'Ön kayıt oluşturmak için hiçbir ücret talep edilmez.'}
             </p>
           </motion.form>
         )}

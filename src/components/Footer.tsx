@@ -29,7 +29,7 @@ const footerLinks = {
 };
 
 // Server Component — no 'use client' needed (pure JSX, no hooks/interactivity)
-export default function Footer() {
+export default function Footer({ faqHref }: { faqHref?: string }) {
   return (
     <footer className="bg-brand-950 text-slate-400 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -107,7 +107,7 @@ export default function Footer() {
             <h3 className="text-white font-semibold text-sm mb-5 uppercase tracking-wide">Kurumsal</h3>
             <ul className="space-y-2.5">
               {footerLinks.kurumsal.map((l) => (
-                <li key={l.label}><a href={l.href} className="text-sm hover:text-white transition-colors">{l.label}</a></li>
+                <li key={l.label}><a href={l.label === 'SSS' && faqHref ? faqHref : l.href} className="text-sm hover:text-white transition-colors">{l.label}</a></li>
               ))}
             </ul>
             <div className="mt-6 inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">

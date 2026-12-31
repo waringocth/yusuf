@@ -36,9 +36,10 @@ const navLinks = [
 
 interface NavbarProps {
   hasAnnouncement?: boolean;
+  contactLabel?: string;
 }
 
-export default function Navbar({ hasAnnouncement = false }: NavbarProps) {
+export default function Navbar({ hasAnnouncement = false, contactLabel }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -160,7 +161,7 @@ export default function Navbar({ hasAnnouncement = false }: NavbarProps) {
                 !scrolled ? 'bg-white text-brand-800 hover:bg-brand-50 shadow-lg' : ''
               }`}
             >
-              Rezervasyon
+              {contactLabel ?? 'Rezervasyon'}
             </a>
 
             <button
@@ -225,7 +226,7 @@ export default function Navbar({ hasAnnouncement = false }: NavbarProps) {
                 0 (537) 433 21 41
               </a>
               <a href="#iletisim" onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center">
-                Rezervasyon Yap
+                {contactLabel ?? 'Rezervasyon Yap'}
               </a>
             </div>
           </motion.div>

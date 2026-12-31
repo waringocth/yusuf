@@ -2,7 +2,7 @@ import WhatsAppLogo from './WhatsAppLogo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check, Phone, Plane, Expand, ChevronRight, Users, MapPin } from 'lucide-react';
-import { type Program, usd } from '@/data/umre';
+import { commonQuestions, type Program, usd } from '@/data/umre';
 import InquiryForm from './InquiryForm';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -38,7 +38,7 @@ export default function UmreProgram({ program }: { program: Program }) {
 
   return (
     <>
-      <Navbar />
+      <Navbar contactLabel="Bilgi Al" />
       <main className="bg-slate-50 pb-16">
         <header className="relative isolate overflow-hidden bg-brand-950 text-white">
           {program.slug === 'ramazan-umresi' ? (
@@ -53,24 +53,36 @@ export default function UmreProgram({ program }: { program: Program }) {
           )}
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-900/30" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/65 via-transparent to-brand-950/40" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-40 pb-24 sm:pb-28">
-            <nav aria-label="Sayfa yolu" className="flex items-center gap-2 text-sm text-white/90 mb-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-24 sm:pb-28">
+            <nav aria-label="Sayfa yolu" className="flex items-center gap-2 text-sm text-white/90 mb-4">
               <Link href="/" className="hover:underline">Ana Sayfa</Link><ChevronRight size={14} />
               <Link href="/?category=umre#turlar" className="hover:underline">Umre Turları</Link>
             </nav>
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
               {program.title} <span className="text-sky-200">2027</span>
             </h1>
-            <p className="mt-5 max-w-xl text-white/90 leading-relaxed sm:text-lg">{program.summary}</p>
-            <div className="mt-6 flex gap-4 flex-wrap text-sm font-semibold">
-              <span className="flex items-center gap-2"><MapPin size={17} className="text-sky-200" />Mekke ve Medine</span>
-              <a href="#iletisim" className="flex items-center gap-2 hover:underline">Bilgi talep et <ArrowRight size={16} /></a>
+            <p className="mt-3 max-w-xl text-white/90 leading-relaxed sm:text-lg">{program.summary}</p>
+            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+              {program.packages.map(pkg => (
+                <a key={pkg.name} href="#fiyatlar" className="border-l-2 border-sky-300 pl-3 hover:underline">
+                  <span className="block text-xs font-semibold text-sky-100">{pkg.name}</span>
+                  <strong className="text-2xl tracking-tight">{usd(pkg.prices[0])}</strong>
+                </a>
+              ))}
+            </div>
+            <p className="mt-2 text-sm text-white/95">
+              {program.offer ? '4 kişilik odada kişi başı erken kayıt fiyatı. İlk 30 kişiye özel, güncel fiyatı sorunuz.' : '4 kişilik odada kişi başı başlangıç fiyatları.'}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-sm font-semibold">
+              <a href="#fiyatlar" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-3 text-brand-900">Oda fiyatları <ArrowRight size={16} /></a>
+              <a href="tel:+905374332141" className="inline-flex items-center gap-2 rounded-full border border-white/60 px-4 py-3 hover:bg-white/10"><Phone size={16} />Hemen ara</a>
+              <a href="#iletisim" className="hidden sm:inline-flex px-2 py-3 hover:underline">Bilgi talep et</a>
             </div>
           </div>
         </header>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 grid lg:grid-cols-12 gap-7 items-start">
           <div className="lg:col-span-7 space-y-9">
-            <section className="rounded-3xl bg-white shadow-xl shadow-slate-200/60 p-4 sm:p-8">
+            <section id="fiyatlar" className="scroll-mt-24 rounded-3xl bg-white shadow-xl shadow-slate-200/60 p-4 sm:p-8">
               <h2 className="card-title text-2xl sm:text-3xl">Oda seçenekleri ve fiyatlar</h2>
               {program.offer && <p className="mt-4 rounded-xl bg-brand-50 text-brand-800 p-3 text-sm font-semibold">{program.offer}</p>}
               <table className="w-full mt-6 text-left tabular-nums text-sm sm:text-base">
@@ -100,15 +112,41 @@ export default function UmreProgram({ program }: { program: Program }) {
                 <a href="tel:+905374332141" className="btn-outline justify-center"><Phone size={17} />0537 433 21 41</a>
               </div>
             </section>
-            <section className="px-2">
-              <h2 className="card-title text-2xl sm:text-3xl">Program detayları</h2>
+            <section className="px-1">
+              <h2 className="card-title text-2xl sm:text-3xl">Ulaşım ve konaklama</h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl bg-white border border-slate-200 p-5">
+                  <h3 className="flex items-center gap-2 font-bold text-brand-800"><Plane size={19} /> İstanbul’dan uçuş</h3>
+                  <p className="mt-3 text-sm leading-6">İstanbul Havalimanı veya Sabiha Gökçen Havalimanı’ndan hareket edilecek. Havayolu seçenekleri Türk Hava Yolları, AJet ve Pegasus.</p>
+                  <p className="mt-2 text-sm font-semibold text-slate-700">Gidiş ve dönüş tarihleri henüz kesinleşmedi.</p>
+                </div>
+                <div className="rounded-2xl bg-white border border-slate-200 p-5">
+                  <h3 className="flex items-center gap-2 font-bold text-brand-800"><MapPin size={19} /> Mekke ve Medine</h3>
+                  <p className="mt-3 text-sm leading-6">Mekke’de Harem’e yaklaşık 2 km, Medine’de Mescid-i Nebevî’ye yürüme mesafesinde konaklayacaksınız.</p>
+                  <p className="mt-2 text-sm leading-6">Ekonomik pakette otel seçenekleri 3 veya 4 yıldızlıdır. Otel adını ve yıldızını kayıt öncesinde sorabilirsiniz.</p>
+                </div>
+              </div>
+            </section>
+            <section className="px-1">
+              <h2 className="card-title text-2xl sm:text-3xl">Umre fiyatına neler dahil?</h2>
               <ul className="grid sm:grid-cols-2 gap-4 my-6">
                 {program.features.map(item => <li key={item} className="flex gap-3 items-start text-sm leading-6 text-slate-700">
                   <span className="rounded-full bg-brand-100 text-brand-700 p-1 shrink-0"><Check size={16} /></span>{item}</li>)}
               </ul>
-              <p className="flex gap-3 items-center border-t border-slate-200 pt-5 text-sm text-slate-600">
-                <Plane className="text-brand-700 shrink-0" size={20} /> Uçuş seçenekleri arasında Türk Hava Yolları, Pegasus ve AJet bulunuyor.
-              </p>
+              <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-950"><strong>Ek ücretler</strong> • Program dışındaki ekstra geziler ayrıca ücretlendirilir.</p>
+            </section>
+            <section id="sss" className="scroll-mt-24 px-1">
+              <h2 className="card-title text-2xl sm:text-3xl">Sıkça sorulan sorular</h2>
+              <div className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">
+                {[...program.questions, ...commonQuestions].map(([question, answer]) => (
+                  <details key={question} className="group">
+                    <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 text-sm font-bold text-slate-800 sm:text-base">
+                      {question}<ChevronRight size={18} className="shrink-0 text-brand-700 transition-transform group-open:rotate-90" />
+                    </summary>
+                    <p className="pb-5 text-sm leading-6 text-slate-600">{answer}</p>
+                  </details>
+                ))}
+              </div>
             </section>
             <div className="[&>div]:scroll-mt-28">
               <InquiryForm programTitle={program.title + ' 2027'} />
@@ -122,10 +160,11 @@ export default function UmreProgram({ program }: { program: Program }) {
                 <Expand size={16} /> Afişi tam boy aç
               </span>
             </a>
+            <p className="px-2 pt-3 pb-1 text-center text-xs leading-5 text-slate-600">Afişte 4 yıldızlı otel belirtiliyor. Ekonomik pakette 3 yıldızlı otel seçeneği de bulunuyor.</p>
           </aside>
         </div>
       </main>
-      <Footer />
+      <Footer faqHref="#sss" />
       <StickyContact href={whatsapp} />
     </>
   );
