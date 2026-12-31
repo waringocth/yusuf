@@ -54,7 +54,8 @@ export default async function RootLayout({
     // Settings table may not exist yet (before db push), fail silently
   }
 
-  const gtmId = settings.gtm_id;
+  const configuredGtm = settings.gtm_id?.trim() || 'GTM-5F67S8MR';
+  const gtmId = /^GTM-[A-Z0-9]+$/.test(configuredGtm) ? configuredGtm : null;
   const metaPixelId = settings.meta_pixel_id;
 
   return (

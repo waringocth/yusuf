@@ -9,7 +9,7 @@ const SETTING_META: Record<string, { label: string; icon: any; group: string; pl
     label: 'Google Tag Manager ID',
     icon: Tag,
     group: 'Google',
-    placeholder: 'GTM-XXXXXXX',
+    placeholder: 'Varsayılan: GTM-5F67S8MR',
   },
   google_ads_conversion_id: {
     label: 'Google Ads Dönüşüm ID',
