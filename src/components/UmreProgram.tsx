@@ -42,7 +42,7 @@ export default function UmreProgram({ program }: { program: Program }) {
       <Navbar />
       <main className="bg-slate-50 pb-16">
         <header className="relative isolate overflow-hidden bg-brand-950 text-white">
-          <Image src={cover} alt="" fill priority sizes="100vw" className="object-cover object-center -z-20" />
+          <Image src={cover} alt="" fill preload fetchPriority="high" quality={55} sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-center -z-20" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-900/30" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/65 via-transparent to-brand-950/40" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-40 pb-24 sm:pb-28">
@@ -109,7 +109,7 @@ export default function UmreProgram({ program }: { program: Program }) {
           <aside className="order-first lg:order-none lg:col-span-5 bg-white rounded-3xl shadow-lg p-3 sm:p-4">
             <a className="block group" href={program.poster} target="_blank" rel="noopener noreferrer">
               <Image src={program.poster} alt={program.title + ' programı ve oda fiyatları'} width={program.width} height={program.height}
-                className="w-full h-auto rounded-2xl" unoptimized />
+                className="w-full h-auto rounded-2xl" sizes="(min-width: 1280px) 458px, (min-width: 1024px) 38vw, calc(100vw - 56px)" />
               <span className="flex items-center justify-center gap-2 text-sm font-bold text-brand-700 pt-4 pb-1 group-hover:underline">
                 <Expand size={16} /> Afişi tam boy aç
               </span>

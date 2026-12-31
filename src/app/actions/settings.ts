@@ -14,17 +14,9 @@ const DEFAULT_SETTINGS = [
 
 export async function getSettings(): Promise<Record<string, string>> {
   try {
-    // Seed defaults if not present
-    for (const s of DEFAULT_SETTINGS) {
-      await prisma.settings.upsert({
-        where: { key: s.key },
-        update: {},
-        create: s,
-      });
-    }
-
-    const settings = await prisma.settings.findMany();
-    return Object.fromEntries(settings.map((s) => [s.key, s.value]));
+    // Initial setup belongs to the settings screen, never to a visitor request.
+    const settings = await prisma.settings.findMany({ select: { key: true, value: true } });
+    return Object.fromEntries([...DEFAULT_SETTINGS, ...settings].map(s => [s.key, s.value]));
   } catch (error) {
     console.error('Failed to fetch settings:', error);
     return {};
@@ -56,7 +48,7 @@ export async function updateSetting(key: string, value: string) {
       create: { key, value },
     });
     revalidatePath('/admin/ayarlar');
-    revalidatePath('/');
+    revalidatePath('/', 'layout');
     return { success: true };
   } catch (error: any) {
     console.error('Failed to update setting:', error);

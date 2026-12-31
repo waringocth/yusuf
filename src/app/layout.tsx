@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Plus_Jakarta_Sans, Playfair_Display } from 'next/font/google';
 import { getSettings } from '@/app/actions/settings';
+
+const sans = Plus_Jakarta_Sans({
+  subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-jakarta',
+});
+const display = Playfair_Display({
+  subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-playfair',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -42,7 +50,7 @@ export default async function RootLayout({
   const metaPixelId = settings.meta_pixel_id;
 
   return (
-    <html lang="tr">
+    <html lang="tr" className={[sans.variable, display.variable].join(" ")}>
       <head>
         {/* Google Tag Manager */}
         {gtmId && (
