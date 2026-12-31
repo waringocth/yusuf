@@ -152,7 +152,7 @@ export default function UmreProgram({ program }: { program: Program }) {
                 </div>
                 <div className="py-4 sm:grid sm:grid-cols-[7rem_1fr]">
                   <dt className="font-bold text-brand-800">Medine</dt>
-                  <dd className="mt-1 text-sm leading-6 sm:mt-0">Kıbleteyn Mescidi ve Kubâ Mescidi.</dd>
+                  <dd className="mt-1 text-sm leading-6 sm:mt-0">Uhud, Kubâ Mescidi, Kıbleteyn Mescidi, Sabbah Mescidi, Hz. Ebubekir Mescidi, Gamame Mescidi, Hz. Ali Mescidi ve Hz. Ömer Mescidi.</dd>
                 </div>
               </dl>
               <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
