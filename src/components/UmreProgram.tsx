@@ -1,3 +1,4 @@
+import { phone, telephone, whatsappUrl } from '@/data/contact';
 import WhatsAppLogo from './WhatsAppLogo';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -31,7 +32,7 @@ export function ProgramCard({ program }: { program: Program }) {
 }
 
 export default function UmreProgram({ program }: { program: Program }) {
-  const whatsapp = 'https://wa.me/905374332141?text=' + encodeURIComponent(
+  const whatsapp = whatsappUrl + '?text=' + encodeURIComponent(
     'Merhaba, 2027 ' + program.title + ' için müsaitlik ve oda fiyatları hakkında bilgi alabilir miyim?'
   );
   const medinaCover = 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=85&w=2000&auto=format&fit=crop';
@@ -75,7 +76,7 @@ export default function UmreProgram({ program }: { program: Program }) {
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3 text-sm font-semibold">
               <a href="#fiyatlar" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-3 text-brand-900">Oda fiyatları <ArrowRight size={16} /></a>
-              <a href="tel:+905374332141" className="inline-flex items-center gap-2 rounded-full border border-white/60 px-4 py-3 hover:bg-white/10"><Phone size={16} />Hemen ara</a>
+              <a href={telephone} className="inline-flex items-center gap-2 rounded-full border border-white/60 px-4 py-3 hover:bg-white/10"><Phone size={16} />Hemen ara</a>
               <a href="#iletisim" className="hidden sm:inline-flex px-2 py-3 hover:underline">Bilgi talep et</a>
             </div>
           </div>
@@ -110,7 +111,7 @@ export default function UmreProgram({ program }: { program: Program }) {
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-green-700 hover:bg-green-800 text-white font-bold text-sm px-4 py-3.5 transition-colors">
                   <WhatsAppLogo size={22} /> WhatsApp’tan yazın
                 </a>
-                <a href="tel:+905374332141" className="btn-outline justify-center"><Phone size={17} />0537 433 21 41</a>
+                <a href={telephone} className="btn-outline justify-center"><Phone size={17} />{phone}</a>
               </div>
             </section>
             <section className="px-1">

@@ -33,7 +33,7 @@ const SETTING_META: Record<string, { label: string; icon: any; group: string; pl
     label: 'WhatsApp Numarası',
     icon: MessageCircle,
     group: 'İletişim',
-    placeholder: '905001234567',
+    placeholder: '905314006775',
   },
   whatsapp_message: {
     label: 'WhatsApp Karşılama Mesajı',

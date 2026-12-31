@@ -1,9 +1,10 @@
+import { phone, telephone } from '@/data/contact';
 import Image from 'next/image';
 import { Phone, Mail, MapPin } from 'lucide-react';
 
 const footerLinks = {
   hizmetler: [
-    { label: 'Umre Turları', href: '/#turlar' },
+    { label: 'Umre Turları', href: '/?category=umre#turlar' },
     { label: 'Hac Programları', href: '/#turlar' },
     { label: 'Yurtiçi Turlar', href: '/#turlar' },
     { label: 'Yurtdışı Turlar', href: '/#turlar' },
@@ -11,12 +12,8 @@ const footerLinks = {
     { label: 'Kültür Turları', href: '/#turlar' },
   ],
   paketler: [
-    { label: 'Ekonomik Umre Paketi', href: '#' },
-    { label: 'Gümüş Umre Paketi', href: '#' },
-    { label: 'Altın Umre Paketi', href: '#' },
-    { label: 'Platin Umre Paketi', href: '#' },
-    { label: 'Butik Umre', href: '#' },
-    { label: 'Kurumsal Umre', href: '#' },
+    { label: 'Ramazan Umresi', href: '/program/ramazan-umresi' },
+    { label: 'Şevval Umresi', href: '/program/sevval-umresi' },
   ],
   kurumsal: [
     { label: 'Hakkımızda', href: '/#hakkimizda' },
@@ -51,11 +48,8 @@ export default function Footer({ faqHref }: { faqHref?: string }) {
               Diyanet onaylı programlarımızla güvenilir rehberiniz.
             </p>
             <div className="space-y-3 text-sm">
-              <a href="tel:+905374332141" className="flex items-center gap-3 hover:text-white transition-colors">
-                <Phone className="w-4 h-4 text-brand-400 shrink-0" />0 (537) 433 21 41
-              </a>
-              <a href="tel:+905314006775" className="flex items-center gap-3 hover:text-white transition-colors">
-                <Phone className="w-4 h-4 text-brand-400 shrink-0" />0 (531) 400 67 75
+              <a href={telephone} className="flex items-center gap-3 hover:text-white transition-colors">
+                <Phone className="w-4 h-4 text-brand-400 shrink-0" />{phone}
               </a>
               <a href="mailto:info@kilincturizm.com" className="flex items-center gap-3 hover:text-white transition-colors">
                 <Mail className="w-4 h-4 text-brand-400 shrink-0" />info@kilincturizm.com

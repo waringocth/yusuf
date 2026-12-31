@@ -1,10 +1,11 @@
 'use client';
 
+import { whatsappUrl } from '@/data/contact';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import WhatsAppLogo from './WhatsAppLogo';
 
-export default function StickyContact({ href = 'https://wa.me/905374332141' }: { href?: string }) {
+export default function StickyContact({ href = whatsappUrl }: { href?: string }) {
   const [hovered, setHovered] = useState(false);
 
   return (

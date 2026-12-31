@@ -1,5 +1,6 @@
 'use client';
 
+import { phone, telephone } from '@/data/contact';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -11,12 +12,9 @@ const navLinks = [
     label: 'Hac & Umre',
     href: '/#tur-kategorileri',
     dropdown: [
-      { label: 'Umre Turları', href: '/#turlar' },
-      { label: 'Hac Programları', href: '/#turlar' },
-      { label: 'Ekonomik Paket', href: '/#turlar' },
-      { label: 'Gümüş Paket', href: '/#turlar' },
-      { label: 'Altın Paket', href: '/#turlar' },
-      { label: 'Platin Paket', href: '/#turlar' },
+      { label: 'Ramazan Umresi', href: '/program/ramazan-umresi' },
+      { label: 'Şevval Umresi', href: '/program/sevval-umresi' },
+      { label: 'Hac Programları', href: '/?category=hac#turlar' },
     ],
   },
   {
@@ -146,13 +144,13 @@ export default function Navbar({ hasAnnouncement = false, contactLabel }: Navbar
           {/* CTA + Mobile toggle */}
           <div className="flex items-center gap-3">
             <a
-              href="tel:+905374332141"
+              href={telephone}
               className={`hidden md:flex items-center gap-2 text-sm font-semibold transition-colors ${
                 scrolled ? 'text-slate-700 hover:text-brand-700' : 'text-white/90 hover:text-white'
               }`}
             >
               <Phone className="w-4 h-4" />
-              <span>0 (537) 433 21 41</span>
+              <span>{phone}</span>
             </a>
 
             <a
@@ -221,9 +219,9 @@ export default function Navbar({ hasAnnouncement = false, contactLabel }: Navbar
               ))}
             </nav>
             <div className="p-5 border-t border-slate-100 space-y-3">
-              <a href="tel:+905374332141" className="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-50 text-brand-800 font-semibold text-sm">
+              <a href={telephone} className="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-50 text-brand-800 font-semibold text-sm">
                 <Phone className="w-4 h-4" />
-                0 (537) 433 21 41
+                {phone}
               </a>
               <a href="#iletisim" onClick={() => setMobileOpen(false)} className="btn-primary w-full justify-center">
                 {contactLabel ?? 'Rezervasyon Yap'}

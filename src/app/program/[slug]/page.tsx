@@ -1,5 +1,5 @@
 import { getTourBySlug, getTours } from '@/app/actions/tour';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import InquiryForm from '@/components/InquiryForm';
@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const tour = await getTourBySlug(slug);
 
+  if (tour?.category === 'umre') redirect('/?category=umre#turlar');
   if (!tour) {
     return {
       title: 'Tur Bulunamadı | Kılınç Turizm',
@@ -41,6 +42,7 @@ export default async function ProgramDetail({ params }: PageProps) {
   const { slug } = await params;
   const tourResponse = await getTourBySlug(slug);
 
+  if (tourResponse?.category === 'umre') redirect('/?category=umre#turlar');
   if (!tourResponse) {
     notFound();
   }
@@ -62,7 +64,7 @@ export default async function ProgramDetail({ params }: PageProps) {
     .filter((t) => t.category === tour.category && t.slug !== tour.slug)
     .slice(0, 3);
 
-  const categoryLabel = tour.category === 'hac' ? 'Hac Turları' : tour.category === 'umre' ? 'Umre Turları' : tour.category;
+  const categoryLabel = tour.category === 'hac' ? 'Hac Turları' : tour.category;
 
   return (
     <main className="min-h-screen bg-slate-50 pb-32 lg:pb-20">

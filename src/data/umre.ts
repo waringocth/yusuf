@@ -14,7 +14,7 @@ export const programs = [
     slug: 'ramazan-umresi',
     title: 'Ramazan Umresi',
     period: 'Ramazan 2027',
-    poster: '/ramazan.webp', width: 1122, height: 1402,
+    poster: '/ramazan-2027.webp', width: 1122, height: 1402,
     summary: 'Bursa hareketli Ramazan Umresi için son 15 günü veya 38 ya da 40 günlük programı seçin. Havalimanı transferi, uçuş, vize, iftar ve sahur fiyata dahil.',
     packages: [
       { name: 'Son 15 gün', prices: [1650, 1700, 1750] },
@@ -32,7 +32,7 @@ export const programs = [
     slug: 'sevval-umresi',
     title: 'Şevval Umresi',
     period: 'Şevval 2027',
-    poster: '/sevval.webp', width: 1024, height: 1536,
+    poster: '/sevval-2027.webp', width: 1024, height: 1536,
     summary: 'Bursa hareketli Şevval Umresi, 15 gün 14 gece sürüyor. Havalimanı transferi, uçuş, vize, konaklama ve günde 3 öğün yemek fiyata dahil.',
     packages: [{ name: '15 gün • 14 gece', prices: [1400, 1450, 1500] }],
     features: [...included, 'Türk mutfağından günde 3 öğün açık büfe yemek', 'Özel Harem servisi'],

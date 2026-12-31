@@ -77,8 +77,8 @@ export const services: Service[] = [
   },
   {
     icon: HeartPulse,
-    title: 'Kurumsal & Butik Umre',
-    description: 'Şirketiniz veya aileniz için özel organize edilen, küçük gruplu butik ve kurumsal umre paketleri.',
+    title: 'Bursa Hareketli Umre',
+    description: 'Ramazan ve Şevval umrelerinde Bursa’dan İstanbul’daki havalimanına gidiş-dönüş transferi fiyata dahildir.',
     color: 'bg-pink-50 text-pink-600',
   },
 ];
@@ -126,15 +126,6 @@ export const testimonials = [
     initials: 'AD',
     date: 'Kasım 2025',
     text: 'Eşim ve çocuklarımla birlikte gittiğimiz Balkan turunda Kılınç Turizm\'in profesyonelliğini bir kez daha gördük. Saraybosna\'dan Mostar\'a kadar her nokta mükemmel planlanmıştı. Rehberimiz tarihi ayrıntıları anlatırken gerçekten büyülendik.',
-  },
-  {
-    id: 5,
-    name: 'Ayşe Çelik',
-    city: 'İzmir',
-    rating: 5,
-    initials: 'AÇ',
-    date: 'Ekim 2025',
-    text: 'Platin umre paketini tercih ettim ve tam anlamıyla karşılığını aldım. 5 yıldızlı otel, kişiye özel hizmet ve dolu dolu bir program. Hocamızın rehberliğiyle maneviyatımızı en üst seviyede yaşadık. Allah razı olsun tüm ekipten.',
   },
   {
     id: 6,

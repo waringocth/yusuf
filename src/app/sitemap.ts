@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Fetch all tour slugs
   const tours = await prisma.tour.findMany({
+    where: { category: { not: 'umre' } },
     select: {
       slug: true,
       updatedAt: true,

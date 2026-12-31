@@ -38,7 +38,7 @@ export default async function HomePage() {
         <Hero />
         <TourCategories />
         <Suspense fallback={<div className="py-20 text-center">Turlar yükleniyor...</div>}>
-          <FeaturedTours initialTours={tours as any} />
+          <FeaturedTours initialTours={tours.filter(t => t.category !== 'umre') as any} />
         </Suspense>
         <ServicesSection />
         <StatsSection />
