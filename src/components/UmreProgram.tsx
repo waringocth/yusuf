@@ -34,15 +34,23 @@ export default function UmreProgram({ program }: { program: Program }) {
   const whatsapp = 'https://wa.me/905374332141?text=' + encodeURIComponent(
     'Merhaba, 2027 ' + program.title + ' için müsaitlik ve oda fiyatları hakkında bilgi alabilir miyim?'
   );
-  const cover = program.slug === 'ramazan-umresi' ? '/kabe.png'
-    : 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=85&w=2000&auto=format&fit=crop';
+  const medinaCover = 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=85&w=2000&auto=format&fit=crop';
 
   return (
     <>
       <Navbar />
       <main className="bg-slate-50 pb-16">
         <header className="relative isolate overflow-hidden bg-brand-950 text-white">
-          <Image src={cover} alt="" fill preload fetchPriority="high" quality={55} sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-center -z-20" />
+          {program.slug === 'ramazan-umresi' ? (
+            <picture>
+              <source media="(max-width: 600px)" srcSet="/umre-cover-mobile.webp" />
+              <img src="/umre-cover-wide.webp" alt="" fetchPriority="high" loading="eager"
+                className="absolute inset-0 w-full h-full object-cover object-center -z-20" />
+            </picture>
+          ) : (
+            <Image src={medinaCover} alt="" fill preload fetchPriority="high" quality={55}
+              sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-center -z-20" />
+          )
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-900/30" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/65 via-transparent to-brand-950/40" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-40 pb-24 sm:pb-28">

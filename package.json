@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
+    "dev": "node scripts/umre-cover.mjs && next dev",
+    "build": "prisma generate && node scripts/umre-cover.mjs && next build",
     "postinstall": "prisma generate",
     "start": "next start",
     "lint": "next lint"
