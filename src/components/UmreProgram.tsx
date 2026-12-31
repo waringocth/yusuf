@@ -106,7 +106,7 @@ export default function UmreProgram({ program }: { program: Program }) {
               <InquiryForm programTitle={program.title + ' 2027'} />
             </div>
           </div>
-          <aside className="lg:col-span-5 bg-white rounded-3xl shadow-lg p-3 sm:p-4">
+          <aside className="order-first lg:order-none lg:col-span-5 bg-white rounded-3xl shadow-lg p-3 sm:p-4">
             <a className="block group" href={program.poster} target="_blank" rel="noopener noreferrer">
               <Image src={program.poster} alt={program.title + ' programı ve oda fiyatları'} width={program.width} height={program.height}
                 className="w-full h-auto rounded-2xl" unoptimized />
