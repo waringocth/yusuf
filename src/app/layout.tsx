@@ -17,6 +17,14 @@ export const metadata: Metadata = {
   },
   description:
     'Kılınç Turizm, 33 yıllık deneyim ve Diyanet onaylı programlarıyla Hac, Umre, yurt içi ve yurt dışı kültür turlarında tam hizmet, tam ibadet sunuyor. 2027 Ramazan ve Şevval umresi programlarını ve oda fiyatlarını inceleyin.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/favicon-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon.svg?v=2', sizes: 'any', type: 'image/svg+xml' },
+    ],
+    apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+  },
   keywords: [
     'Umre', 'Hac', 'Kılınç Turizm', 'Ramazan Umresi 2027', 'Şevval Umresi 2027', 'Diyanet Onaylı Umre',
     'Umre Fiyatları', 'Kültür Turu', 'Balkan Turu', 'Hac Programı 2026',
