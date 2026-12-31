@@ -122,7 +122,12 @@ export default function UmreProgram({ program }: { program: Program }) {
                 </div>
                 <div className="rounded-2xl bg-white border border-slate-200 p-5">
                   <h3 className="flex items-center gap-2 font-bold text-brand-800"><MapPin size={19} /> Mekke ve Medine</h3>
-                  <p className="mt-3 text-sm leading-6">Mekke’de Harem’e yaklaşık 2 km, Medine’de Mescid-i Nebevî’ye yürüme mesafesinde konaklayacaksınız.</p>
+                  <p className="mt-3 text-sm leading-6">
+                    <strong>Mekke</strong> · {program.slug === 'ramazan-umresi'
+                      ? 'Aziziye Bölgesi’nde konaklama. Servis hizmeti pakete dahildir.'
+                      : 'Harem’e yaklaşık 2 km mesafede konaklama.'}
+                  </p>
+                  <p className="mt-2 text-sm leading-6"><strong>Medine</strong> · Merkeziye Bölgesi’nde, Mescid-i Nebevî’ye yürüme mesafesinde konaklama.</p>
                   <p className="mt-2 text-sm leading-6">Ekonomik pakette otel seçenekleri 3 veya 4 yıldızlıdır. Otel adını ve yıldızını kayıt öncesinde sorabilirsiniz.</p>
                 </div>
               </div>
