@@ -124,7 +124,7 @@ export default function UmreProgram({ program }: { program: Program }) {
                   <h3 className="flex items-center gap-2 font-bold text-brand-800"><MapPin size={19} /> Mekke ve Medine</h3>
                   <p className="mt-3 text-sm leading-6">
                     <strong>Mekke</strong> · {program.slug === 'ramazan-umresi'
-                      ? <>Kuzey Aziziye’deki <strong>Wahat Alriffa Hotel</strong>’de konaklama. Servis hizmeti pakete dahildir.</>
+                      ? <>Kuzey Aziziye’deki <strong>Wahat Alriffa Hotel</strong>, Mescid-i Haram’a <strong>2 km</strong> uzaklıktadır. Servis hizmeti pakete dahildir.</>
                       : 'Harem’e yaklaşık 2 km mesafede konaklama.'}
                   </p>
                   <p className="mt-2 text-sm leading-6"><strong>Medine</strong> · Merkeziye Bölgesi’nde, Mescid-i Nebevî’ye yürüme mesafesinde konaklama.</p>
