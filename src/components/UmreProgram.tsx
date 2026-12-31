@@ -1,6 +1,7 @@
+import WhatsAppLogo from './WhatsAppLogo';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, Phone, MessageCircle, Plane, Expand, ChevronRight, Users, MapPin } from 'lucide-react';
+import { ArrowRight, Check, Phone, Plane, Expand, ChevronRight, Users, MapPin } from 'lucide-react';
 import { type Program, usd } from '@/data/umre';
 import InquiryForm from './InquiryForm';
 import Navbar from './Navbar';
@@ -86,7 +87,7 @@ export default function UmreProgram({ program }: { program: Program }) {
               <div className="mt-6 grid sm:grid-cols-2 gap-3">
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-green-700 hover:bg-green-800 text-white font-bold text-sm px-4 py-3.5 transition-colors">
-                  <MessageCircle size={20} /> WhatsApp’tan yazın
+                  <WhatsAppLogo size={22} /> WhatsApp’tan yazın
                 </a>
                 <a href="tel:+905374332141" className="btn-outline justify-center"><Phone size={17} />0537 433 21 41</a>
               </div>

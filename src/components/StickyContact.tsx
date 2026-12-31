@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, Phone } from 'lucide-react';
+import WhatsAppLogo from './WhatsAppLogo';
 
 export default function StickyContact({ href = 'https://wa.me/905374332141' }: { href?: string }) {
   const [hovered, setHovered] = useState(false);
@@ -33,11 +33,10 @@ export default function StickyContact({ href = 'https://wa.me/905374332141' }: {
           whileTap={{ scale: 0.95 }}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="relative w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 flex items-center justify-center shadow-xl shadow-green-500/30 transition-colors"
+          className="relative text-white w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#128C7E] flex items-center justify-center shadow-xl shadow-green-500/30 transition-colors"
           aria-label="WhatsApp ile iletişim"
         >
-          <MessageCircle className="w-8 h-8 text-white" />
-          <Phone className="absolute w-3.5 h-3.5 text-white fill-white" />
+          <WhatsAppLogo size={32} />
         </motion.a>
       </div>
     </div>
