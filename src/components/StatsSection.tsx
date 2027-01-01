@@ -129,9 +129,7 @@ export default function StatsSection() {
             <div className="space-y-4 text-white/75 text-sm leading-relaxed">
               <p>
                 1993 yılında kurulan Kılınç Turizm, bugüne kadar 15.000&apos;den fazla misafirimize
-                Hac, Umre ve kültür turu organizasyonları gerçekleştirmiştir. Firmamız,
-                Diyanet İşleri Başkanlığı&apos;nın onaylı acenteleri arasında yer almakta;
-                en yüksek kalite standartlarında hizmet sunmaktadır.
+                Hac, Umre ve kültür turu organizasyonları gerçekleştirmiştir. TÜRSAB üye numaramız 18086’dır.
               </p>
               <p>
                 Her programımız, başından sonuna kadar alanında uzman ekibimiz tarafından
@@ -180,18 +178,6 @@ export default function StatsSection() {
                 />
                 {/* subtle inner overlay for image depth */}
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-950/50 via-transparent to-transparent" />
-              </div>
-            </div>
-
-            {/* Award Badge */}
-            <div className="absolute -bottom-3 -left-3 bg-white rounded-2xl shadow-2xl p-4 flex items-center gap-3 border border-slate-100">
-              <div className="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
-                <span className="text-2xl">🏆</span>
-              </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">THY Ödülü</p>
-                <p className="text-sm font-bold text-slate-900 leading-tight">En Fazla Umreci Taşıyan Acente</p>
-                <p className="text-xs text-slate-400">5 Yıl Üst Üste</p>
               </div>
             </div>
 

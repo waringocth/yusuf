@@ -1,4 +1,4 @@
-import { Shield, Star, Utensils, HeartPulse, Radio, Users, Clock, Award, Plane, CreditCard, BookOpen } from 'lucide-react';
+import { Shield, Star, Utensils, HeartPulse, Radio, Users, Clock, Luggage, Plane, CreditCard, BookOpen } from 'lucide-react';
 import type { ElementType } from 'react';
 
 export interface Service {
@@ -11,8 +11,8 @@ export interface Service {
 export const services: Service[] = [
   {
     icon: Shield,
-    title: 'Diyanet Onaylı Programlar',
-    description: 'Tüm hac ve umre programlarımız, Diyanet İşleri Başkanlığı tarafından onaylanmış ve denetlenmektedir.',
+    title: 'TÜRSAB Onaylı Acente',
+    description: 'Kılınç Turizm’in acente kaydını TÜRSAB üzerinden 18086 üye numarasıyla sorgulayabilirsiniz.',
     color: 'bg-blue-50 text-blue-600',
   },
   {
@@ -52,9 +52,9 @@ export const services: Service[] = [
     color: 'bg-orange-50 text-orange-600',
   },
   {
-    icon: Award,
-    title: 'THY Onaylı En İyi Acente',
-    description: 'Turkish Airlines tarafından "En Fazla Umreci Taşıyan Özel Acente" ödülüne 5 kez layık görüldük.',
+    icon: Luggage,
+    title: 'Umre Yolculuk Seti',
+    description: 'Ramazan ve Şevval umresi paketlerine valiz, sırt çantası ve terlik çantası dahildir.',
     color: 'bg-indigo-50 text-indigo-600',
   },
   {

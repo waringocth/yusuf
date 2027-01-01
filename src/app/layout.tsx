@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: '%s | Kılınç Turizm',
   },
   description:
-    'Kılınç Turizm, 33 yıllık deneyim ve Diyanet onaylı programlarıyla Hac, Umre, yurt içi ve yurt dışı kültür turlarında tam hizmet, tam ibadet sunuyor. 2027 Ramazan ve Şevval umresi programlarını ve oda fiyatlarını inceleyin.',
+    'TÜRSAB üye numarası 18086 olan Kılınç Turizm’in 2027 Ramazan ve Şevval umresi programlarını, oda fiyatlarını, hac ve kültür turlarını inceleyin.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
   },
   keywords: [
-    'Umre', 'Hac', 'Kılınç Turizm', 'Ramazan Umresi 2027', 'Şevval Umresi 2027', 'Diyanet Onaylı Umre',
+    'Umre', 'Hac', 'Kılınç Turizm', 'Ramazan Umresi 2027', 'Şevval Umresi 2027', 'TÜRSAB 18086',
     'Umre Fiyatları', 'Kültür Turu', 'Balkan Turu', 'Hac Programı 2026',
   ],
   openGraph: {
     title: 'Kılınç Turizm | Hac, Umre ve Kültür Turları',
-    description: '33 yıllık tecrübe ve Diyanet onayıyla kutsal topraklara güvenli yolculuk.',
+    description: 'Kılınç Turizm’in 33 yıllık tecrübesiyle hac ve umre yolculuğunuzu planlayın. TÜRSAB Üye No 18086.',
     type: 'website',
     locale: 'tr_TR',
   },

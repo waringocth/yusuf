@@ -36,7 +36,7 @@ const months = [...programs.map(p => p.period), ...Array.from({ length: 12 }, (_
 )];
 
 const trustBadges = [
-  { icon: ShieldCheck, label: 'Diyanet Onaylı', color: 'text-emerald-600' },
+  { icon: ShieldCheck, label: 'TÜRSAB Onaylı · 18086', color: 'text-emerald-600' },
   { icon: Star, label: '4.9/5 Müşteri Memnuniyeti', color: 'text-amber-500' },
   { icon: Award, label: '33 Yıllık Deneyim', color: 'text-blue-600' },
 ];

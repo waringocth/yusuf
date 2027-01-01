@@ -1,6 +1,6 @@
 import { phone, telephone } from '@/data/contact';
 import Image from 'next/image';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
 
 const footerLinks = {
   hizmetler: [
@@ -45,7 +45,6 @@ export default function Footer({ faqHref }: { faqHref?: string }) {
             </div>
             <p className="text-sm leading-relaxed mb-6 max-w-xs">
               1993&apos;ten bu yana Hac, Umre ve kültür turlarında tam hizmet, tam ibadet.
-              Diyanet onaylı programlarımızla güvenilir rehberiniz.
             </p>
             <div className="space-y-3 text-sm">
               <a href={telephone} className="flex items-center gap-3 hover:text-white transition-colors">
@@ -104,13 +103,13 @@ export default function Footer({ faqHref }: { faqHref?: string }) {
                 <li key={l.label}><a href={l.label === 'SSS' && faqHref ? faqHref : l.href} className="text-sm hover:text-white transition-colors">{l.label}</a></li>
               ))}
             </ul>
-            <div className="mt-6 inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
-              <span className="text-lg">🕌</span>
+            <a href="https://online.tursab.org.tr/publicpages/embedded/agencysearch/" target="_blank" rel="noopener noreferrer" title="TÜRSAB acente sorgulama" className="mt-6 inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2">
+              <ShieldCheck size={22} className="text-emerald-300" aria-hidden="true" />
               <div>
-                <p className="text-xs text-white font-semibold">Diyanet Onaylı</p>
-                <p className="text-[10px] text-slate-500">Ruhsatlı Acente</p>
+                <p className="text-xs text-white font-semibold">TÜRSAB Onaylı Acente</p>
+                <p className="text-xs text-slate-300">Üye No: 18086</p>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
