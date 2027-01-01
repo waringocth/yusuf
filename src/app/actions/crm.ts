@@ -1,7 +1,7 @@
 'use server';
 
 import prisma from '@/lib/prisma';
-import { requireAdmin } from '@/lib/adminSession';
+import { requireCrm } from '@/lib/adminSession';
 import { stages, channels, programs, detectProgram, type Entry, type Stage } from '@/lib/crm';
 import type { Inquiry } from '@prisma/client';
 
@@ -12,16 +12,18 @@ function serialize(i:Inquiry):Entry {
     createdAt:i.createdAt.toISOString(),updatedAt:i.updatedAt.toISOString(),followUp:i.followUp?.toISOString()||null};
 }
 export async function listLeads(before?:number, since?:string) {
-  await requireAdmin();
+  await requireCrm();
   const rows=await prisma.inquiry.findMany({
-    where:before?{id:{lt:before}}:since?{updatedAt:{gte:new Date(Date.parse(since)-2000)}}:{},
+    where:before?{id:{lt:before},deletedAt:null}:since?{updatedAt:{gte:new Date(Date.parse(since)-2000)}}:{deletedAt:null},
     orderBy:{id:'desc'},take:since?undefined:151
   });
-  return {rows:(since?rows:rows.slice(0,150)).map(serialize),more:rows.length>150};
+  return {rows:(since?rows:rows.slice(0,150)).filter(r=>!r.deletedAt).map(serialize),
+    removed:rows.filter(r=>r.deletedAt).map(r=>r.id),more:rows.length>150};
 }
 type Edit=Pick<Entry,'id'|'updatedAt'|'name'|'phone'|'program'|'channel'|'stage'|'notes'|'followUp'|'guests'>;
 export async function saveLead(v:Edit) {
-  const admin=await requireAdmin();
+  const admin=await requireCrm();
+  if(!Number.isSafeInteger(v.id)||v.id<0)return {error:'Geçersiz kayıt.'};
   const name=v.name.trim(),phone=v.phone.trim(),notes=v.notes?.trim()||null;
   if(!Object.hasOwn(stages,v.stage)||!programs.includes(v.program)||!channels.includes(v.channel)||
      !name||name.length>180||!phone||phone.length>50||(notes?.length||0)>6000||
@@ -31,11 +33,24 @@ export async function saveLead(v:Edit) {
   }
   const status:'NEW'|'CONTACTED'|'CLOSED'=v.stage==='NEW'?'NEW':['CLOSED','TEST','BOOKED'].includes(v.stage)?'CLOSED':'CONTACTED';
   const data={name,phone,program:v.program,channel:v.channel,stage:v.stage,status,notes,
-    guests:v.guests,owner:admin.email,followUp:status!=='CLOSED'&&v.followUp?new Date(v.followUp):null};
+    guests:v.guests,owner:admin.username||admin.email,followUp:status!=='CLOSED'&&v.followUp?new Date(v.followUp):null};
   try {
-    const row=v.id?await prisma.inquiry.update({where:{id:v.id,updatedAt:new Date(v.updatedAt)},data}):await prisma.inquiry.create({data});
+    const row=v.id?await prisma.inquiry.update({where:{id:v.id,deletedAt:null,updatedAt:new Date(v.updatedAt)},data}):await prisma.inquiry.create({data});
     return {row:serialize(row)};
   } catch(e) {
     return {error:(e as {code?:string}).code==='P2025'?'Kayıt başka bir oturumda değişti. Kapatıp yenileyin.':'Kayıt yapılamadı. Tekrar deneyin.'};
   }
+}
+
+export async function trashList(){
+  await requireCrm(true);
+  return prisma.inquiry.findMany({where:{deletedAt:{not:null}},orderBy:{deletedAt:'desc'},
+    select:{id:true,name:true,phone:true,deletedAt:true,deletedBy:true,updatedAt:true}});
+}
+export async function moveLead(id:number,updatedAt:string,restore=false){
+  const user=await requireCrm(true);
+  if(!Number.isSafeInteger(id)||typeof updatedAt!=='string'||typeof restore!=='boolean')throw Error();
+  const result=await prisma.inquiry.updateMany({where:{id,updatedAt:new Date(updatedAt),deletedAt:restore?{not:null}:null},
+    data:{deletedAt:restore?null:new Date(),deletedBy:restore?null:user.username||user.email}});
+  return result.count===1;
 }

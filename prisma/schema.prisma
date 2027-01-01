@@ -45,6 +45,8 @@ enum InquiryStatus {
 
 model Inquiry {
   id        Int           @id @default(autoincrement())
+  deletedAt DateTime?
+  deletedBy String?
   tourId    Int?
   tour      Tour?         @relation(fields: [tourId], references: [id])
   name      String
@@ -104,4 +106,17 @@ model VerificationToken {
   createdAt DateTime @default(now())
 
   @@unique([email, token])
+}
+
+model CrmAccount {
+  id Int @id @default(autoincrement())
+  username String @unique
+  adminEmail String? @unique
+  passwordHash String
+  enabled Boolean @default(true)
+  version Int @default(1)
+  failures Int @default(0)
+  lockedUntil DateTime?
+  lastLogin DateTime?
+  createdAt DateTime @default(now())
 }

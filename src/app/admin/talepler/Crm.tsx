@@ -2,9 +2,10 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { Phone, MessageCircle, RefreshCw, X, Plus, Search, LogOut, CalendarClock, Check, Users, ArrowUpRight } from 'lucide-react';
-import { listLeads, saveLead } from '@/app/actions/crm';
+import { listLeads, saveLead, moveLead } from '@/app/actions/crm';
 import { logout } from '@/app/actions/auth';
 import { type Entry, type Stage, phoneDigits, stages, channels, programs } from '@/lib/crm';
+import {Accounts,Trash,Reports,type Me} from './Tools';
 import './crm.css';
 
 const zone='Europe/Istanbul';
@@ -28,7 +29,8 @@ function Contact({row}:{row:Entry}){
   return <div className="ct"><a href={'tel:+'+phone}><Phone size={16}/>Ara</a>
     <a className="wa" href={'https://wa.me/'+phone} target="_blank" rel="noreferrer"><MessageCircle size={17}/>WhatsApp</a></div>
 }
-export default function Crm({initial}:{initial:{rows:Entry[],more:boolean}}){
+export default function Crm({initial,me}:{me:Me,initial:{rows:Entry[],more:boolean}}){
+  const [tab,go]=useState(me.otp&&!me.username?'Ekip':'Talepler');
   const [rows,setRows]=useState(initial.rows),[more,setMore]=useState(initial.more);
   const [q,search]=useState(''),[stage,filter]=useState('ALL'),[tour,setTour]=useState(''),[period,setPeriod]=useState(0),[source,setSource]=useState('');
   const [edit,open]=useState<Entry|null>(null),[busy,setBusy]=useState(false),[error,fail]=useState(''),[notice,notify]=useState(''),[now,tick]=useState(0);
@@ -44,7 +46,8 @@ export default function Crm({initial}:{initial:{rows:Entry[],more:boolean}}){
       const result=await listLeads(older?oldest.current:undefined,older?undefined:cursor.current||undefined);
       if(older){oldest.current=result.rows.at(-1)?.id;setMore(result.more)}
       else for(const r of result.rows)if(r.updatedAt>cursor.current)cursor.current=r.updatedAt;
-      setRows(old=>merge(old,result.rows));tick(Date.now());notify('');
+      if(!older&&!oldest.current){oldest.current=result.rows.at(-1)?.id;setMore(result.more)}
+      setRows(old=>merge(old,result.rows).filter(r=>!result.removed.includes(r.id)));tick(Date.now());notify('');
     }catch{notify('Yenileme başarısız. Bağlantınızı kontrol edin veya tekrar giriş yapın.')}
     finally{lock.current=false;spin(false)}
   }
@@ -69,31 +72,43 @@ export default function Crm({initial}:{initial:{rows:Entry[],more:boolean}}){
     }catch{fail('Kaydedilemedi. Oturumunuzu ve bağlantınızı kontrol edin.')}
     finally{setBusy(false)}
   }
+  async function remove(){
+    if(!edit||!edit.id||busy||!confirm(edit.name+' adlı kişinin formu çöp kutusuna taşınsın mı?'))return;
+    setBusy(true);
+    try{
+      if(!await moveLead(edit.id,edit.updatedAt)){fail('Bu kayıt değişti. Listeyi yenileyin.');return}
+      setRows(old=>old.filter(r=>r.id!==edit.id));open(null);
+    }catch{fail('Form silinemedi.')}finally{setBusy(false)}
+  }
   const first=period?day(new Date(now-(period-1)*86400000).toISOString()):'';
   const subset=rows.filter(r=>(!first||day(r.createdAt)>=first)&&(!tour||(tour==='Ramazan'?r.program.startsWith(tour):r.program===tour))&&(!source||r.channel===source)&&(!q||simple([r.name,r.phone,phoneDigits(r.phone),r.email,r.message,r.notes,r.campaign,r.owner,r.keyword,r.campaignId,r.adGroupId,r.adContent,r.gclid,r.landingPath].join(' ')).includes(simple(q.trim()))));
   const match=(r:Entry,key:string)=>key==='ALL'?r.stage!=='TEST':key==='DUE'?due(r,now):r.stage===key;
   const list=subset.filter(r=>match(r,stage));
+  if(tab==='Takip')list.splice(0,list.length,...subset.filter(r=>r.followUp&&r.stage!=='TEST').sort((a,b)=>a.followUp!.localeCompare(b.followUp!)));
   if(stage==='DUE')list.sort((a,b)=>a.followUp!.localeCompare(b.followUp!));
   const reset=()=>{search('');filter('ALL');setPeriod(0);setTour('');setSource('')};
   return <div className="kcrm">
-    <header><div><a href="/admin" className="identity">KILINÇ <span>TURİZM</span></a>
-      <nav><a href="/admin">Yönetim <ArrowUpRight size={15}/></a>
+    <header><div><a href="/crm" className="identity">KILINÇ <span>TURİZM</span></a>
+      <nav><span>{me.username||'Yönetici'}</span>{me.otp&&<a href="/admin">Yönetim <ArrowUpRight size={15}/></a>}
       <button aria-label="Çıkış yap" onClick={async()=>{await logout();window.location.replace('/admin/login')}}><LogOut size={18}/></button></nav>
     </div></header>
-    <main><div className="bar"><h1>Müşteri takibi</h1>
+    <main>
+    <div className="tabs">{['Talepler','Takip','Raporlar',...(me.manager?['Ekip','Çöp kutusu']:[])].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{go(t);reset();if(t==='Takip')setPeriod(0)}}>{t}</button>)}</div>
+    {tab==='Ekip'&&me.manager?<Accounts me={me}/>:tab==='Çöp kutusu'&&me.manager?<Trash reload={()=>void refresh()}/>:<>
+    <div className="bar"><h1>{tab==='Takip'?'Arama takvimi':tab==='Raporlar'?'Talep analizi':'Müşteri takibi'}</h1>
     <button onClick={()=>void refresh()} aria-label="Yenile" disabled={loading}><RefreshCw className={loading?'animate-spin':''} size={17}/></button>
     <button className="primary" onClick={()=>select(blank)}><Plus size={18}/>Yeni kayıt</button></div>
-    <div className="metrics">{metrics.map(([key,title])=><button key={key} className={stage===key?'selected':''} onClick={()=>filter(key)}><span>{title}</span><b>{subset.filter(r=>match(r,key)).length}</b></button>)}</div>
+    {tab!=='Takip'&&<div className="metrics">{metrics.map(([key,title])=><button key={key} className={stage===key?'selected':''} onClick={()=>filter(key)}><span>{title}</span><b>{subset.filter(r=>match(r,key)).length}</b></button>)}</div>}
     <section className="filters">
       <label className="query"><Search size={17}/><input aria-label="Talep ara" placeholder="Ad, telefon, kampanya, kelime veya not" value={q} onChange={e=>search(e.target.value)}/></label>
       <select aria-label="Program" value={tour} onChange={e=>setTour(e.target.value)}><option value="">Tüm programlar</option><Options values={['Ramazan',...programs.filter(x=>x!=='Ramazan')]}/></select>
-      <select aria-label="Durum" value={stage} onChange={e=>filter(e.target.value)}><option value="ALL">Tüm durumlar</option><option value="DUE">Arama zamanı</option>{choices.map(([k,t])=><option value={k} key={k}>{t}</option>)}</select>
+      <select disabled={tab==='Takip'} aria-label="Durum" value={stage} onChange={e=>filter(e.target.value)}><option value="ALL">Tüm durumlar</option><option value="DUE">Arama zamanı</option>{choices.map(([k,t])=><option value={k} key={k}>{t}</option>)}</select>
       <select aria-label="Kanal" value={source} onChange={e=>setSource(e.target.value)}><option value="">Tüm kanallar</option><Options values={channels}/></select>
       <select aria-label="Başvuru tarihi" value={period} onChange={e=>setPeriod(+e.target.value)}><option value={0}>Tüm tarihler</option><option value={1}>Bugün</option><option value={7}>Son 7 gün</option><option value={30}>Son 30 gün</option></select>
     </section>
     <div className="summary"><span>{list.length} talep {more?'· Yalnız yüklenen kayıtlar':''}</span><button onClick={reset}>Filtreleri sıfırla</button></div>
     {notice&&<p role="status">{notice} {notice!=='Kaydedildi'&&<a href="/admin/login">Giriş yap</a>}</p>}
-    <section className="records">{list.map(r=><article key={r.id}>
+    {tab==='Raporlar'?<Reports rows={list}/>:<section className="records">{list.map(r=><article key={r.id}>
       <button className="record" onClick={()=>select(r)}>
         <span className="person"><b>{r.name}</b><span>{r.phone}</span></span>
         <span className="details"><b>{r.program}</b><span>{r.channel}{r.campaign?' · '+r.campaign:''}{r.keyword?' · '+r.keyword:''} · {stamp(r.createdAt)}</span></span>
@@ -103,8 +118,9 @@ export default function Crm({initial}:{initial:{rows:Entry[],more:boolean}}){
       </button>
       <div className="actions"><Contact row={r}/><button onClick={()=>select(r)}>Düzenle</button></div>
     </article>)}
-    {!list.length&&<div className="empty">Bu seçimde talep bulunamadı.</div>}</section>
+    {!list.length&&<div className="empty">{tab==='Takip'?'Planlanmış arama yok. Bir talepte tekrar arama tarihi belirleyin.':'Bu seçimde talep bulunamadı.'}</div>}</section>}
     {more&&<button className="older" disabled={loading} onClick={()=>void refresh(true)}>Eski kayıtları yükle</button>}
+    </>}
     <footer>Türkiye saati · Açıkken 30 saniyede bir yenilenir · Test kayıtları ayrı listelenir</footer>
     </main>
     <dialog ref={dialog} onCancel={e=>{e.preventDefault();if(!busy)open(null)}} aria-label="Müşteri kaydı">
@@ -127,8 +143,10 @@ export default function Crm({initial}:{initial:{rows:Entry[],more:boolean}}){
       <label>Kişi sayısı<input type="number" min={1} max={999} value={edit.guests??''} onChange={e=>change({guests:e.target.value?+e.target.value:null})}/></label>
       <label className="wide">Durum<select value={edit.stage} onChange={e=>change({stage:e.target.value as Stage,followUp:null})}>{choices.map(([k,t])=><option key={k} value={k}>{t}</option>)}</select></label>
       {!['BOOKED','CLOSED','TEST'].includes(edit.stage)&&<label className="wide">Tekrar arama · Türkiye saati<input type="datetime-local" required={edit.stage==='FOLLOW'} value={edit.followUp?local(edit.followUp):''} onChange={e=>change({followUp:e.target.value?new Date(e.target.value+':00+03:00').toISOString():null})}/></label>}
+      {!['BOOKED','CLOSED','TEST'].includes(edit.stage)&&<div className="wide"><button type="button" className="older" onClick={()=>change({stage:'FOLLOW',followUp:new Date(Date.now()+1800000).toISOString()})}>30 dk sonra ara</button><button type="button" onClick={()=>change({stage:'FOLLOW',followUp:new Date(Date.now()+86400000).toISOString()})}>Yarın aynı saat</button></div>}
       <label className="wide">Görüşme notları<textarea rows={4} maxLength={6000} value={edit.notes||''} onChange={e=>change({notes:e.target.value})}/></label></div>
       {edit.owner&&<small>Son düzenleme · {edit.owner} · {stamp(edit.updatedAt)}</small>}
+      {me.manager&&edit.id>0&&<button type="button" className="danger" disabled={busy} onClick={()=>void remove()}>Formu sil</button>}
       {error&&<p role="alert">{error}</p>}<button className="primary save" disabled={busy}><Check size={17}/>{busy?'Kaydediliyor…':'Kaydet'}</button>
     </form>}
     </dialog>

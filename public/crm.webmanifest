@@ -1,0 +1,23 @@
+{
+  "name": "Kılınç Turizm CRM",
+  "short_name": "Kılınç CRM",
+  "id": "/admin/talepler",
+  "scope": "/admin/",
+  "start_url": "/admin/talepler",
+  "display": "standalone",
+  "theme_color": "#0c2c40",
+  "background_color": "#f3f7f8",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/crm-icon/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/crm-icon/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
