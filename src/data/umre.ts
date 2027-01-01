@@ -2,7 +2,8 @@ const included = [
   'Gidiş-dönüş uçak bileti',
   'Umre vizesi ve vize kapsamındaki sigorta',
   'Mekke ve Medine’de konaklama',
-  'Bursa ile İstanbul’daki uçuş havalimanı arasında gidiş-dönüş transferi ve servisler',
+  'Bursa çıkışlı gidiş-dönüş havalimanı transferi',
+  'İstanbul’da havalimanında karşılama ve tur içi servisler',
   'Nejmettin Kılınç rehberliğinde 4 umre',
   'Mekke ve Medine’de aşağıda belirtilen ziyaretler',
   'Valiz, sırt çantası ve terlik çantası',
@@ -15,7 +16,7 @@ export const programs = [
     title: 'Ramazan Umresi',
     period: 'Ramazan 2027',
     poster: '/ramazan-2027.webp', width: 1122, height: 1402,
-    summary: 'Bursa hareketli Ramazan Umresi için son 15 günü veya 38 ya da 40 günlük programı seçin. Havalimanı transferi, uçuş, vize, iftar ve sahur fiyata dahil.',
+    summary: 'Ramazan’ın son 15 günü veya 38 ya da 40 günlük umre programı. Uçuş, vize, iftar ve sahur dahil. Bursa’dan transferle katılabilir veya İstanbul’da havalimanında ekibimizle buluşabilirsiniz.',
     packages: [
       { name: 'Son 15 gün', prices: [1650, 1700, 1750] },
       { name: '38 veya 40 gün', prices: [1800, 1900, 2000] },
@@ -33,7 +34,7 @@ export const programs = [
     title: 'Şevval Umresi',
     period: 'Şevval 2027',
     poster: '/sevval-2027.webp', width: 1024, height: 1536,
-    summary: 'Bursa hareketli Şevval Umresi, 15 gün 14 gece sürüyor. Havalimanı transferi, uçuş, vize, konaklama ve günde 3 öğün yemek fiyata dahil.',
+    summary: '15 gün 14 gece Şevval Umresi. Uçuş, vize, konaklama ve günde 3 öğün yemek dahil. Bursa’dan transferle katılabilir veya İstanbul’da havalimanında ekibimizle buluşabilirsiniz.',
     packages: [{ name: '15 gün • 14 gece', prices: [1400, 1450, 1500] }],
     features: [...included, 'Türk mutfağından günde 3 öğün açık büfe yemek', 'Özel Harem servisi'],
     note: 'Fiyatlar kişi başıdır. Kampanya sonrasında fiyatlar artabilir. Kayıt öncesinde güncel fiyatı ve kontenjanı ofisimizden öğrenin.',
@@ -47,6 +48,7 @@ export const programs = [
 
 export const commonQuestions = [
   ['Bursa’dan havalimanına ulaşım ücretli mi?', 'Bursa’dan İstanbul Havalimanı veya Sabiha Gökçen Havalimanı’na transfer ve dönüşte Bursa’ya ulaşım paket fiyatına dahildir.'],
+  ['Bursa dışından katılabilir miyim?', 'Evet. Bulunduğunuz şehirden İstanbul’daki uçuş havalimanına ulaşım size aittir. Ekibimiz sizi havalimanında karşılar. Paket fiyatına yalnızca Bursa çıkışlı gidiş-dönüş havalimanı transferi dahildir.'],
   ['Kayıt için hangi belgeler gerekiyor?', 'Kılınç Turizm, kayıt için en az 1 yıl geçerliliği olan pasaport istiyor. İlk kayıt için başka bir belge talep edilmiyor.'],
   ['Ödeme nasıl yapılır? Taksit var mı?', 'Elden nakit veya IBAN üzerinden banka transferiyle ödeme yapabilirsiniz. Taksit seçeneği bulunmuyor.'],
   ['Kaydımı ne zamana kadar iptal edebilirim?', 'Uçak biletiniz kesilmeden önce kaydınızı iptal edebilirsiniz. Bilet kesildikten sonra iptal ederseniz uçak bileti bedeli size yansıtılır.'],

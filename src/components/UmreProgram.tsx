@@ -119,7 +119,8 @@ export default function UmreProgram({ program }: { program: Program }) {
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl bg-white border border-slate-200 p-5">
                   <h3 className="flex items-center gap-2 font-bold text-brand-800"><Plane size={19} /> İstanbul’dan uçuş</h3>
-                  <p className="mt-3 text-sm leading-6">Bursa’dan hareket ediyoruz. İstanbul Havalimanı veya Sabiha Gökçen Havalimanı’na gidiş-dönüş transferi fiyata dahildir.</p>
+                  <p className="mt-3 text-sm leading-6"><strong>Bursa’dan katılanlar için</strong> İstanbul Havalimanı veya Sabiha Gökçen Havalimanı’na gidiş-dönüş transferi fiyata dahildir.</p>
+                  <p className="mt-3 text-sm leading-6"><strong>Diğer şehirlerden katılanlar</strong> havalimanına kendi imkânlarıyla gelir. Ekibimiz sizi uçuşun yapılacağı havalimanında karşılar.</p>
                   <p className="mt-2 text-sm leading-6">Uçuş seçenekleri Türk Hava Yolları, AJet ve Pegasus.</p>
                   <p className="mt-2 text-sm font-semibold text-slate-700">Gidiş ve dönüş tarihleri henüz kesinleşmedi.</p>
                 </div>

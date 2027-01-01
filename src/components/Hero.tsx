@@ -144,7 +144,7 @@ export default function Hero() {
             variants={itemVariants}
             className="text-white/80 text-lg sm:text-xl leading-relaxed max-w-2xl mb-10"
           >
-            Bursa hareketli Ramazan ve Şevval umrelerinin oda fiyatlarını karşılaştırın. İstanbul’daki havalimanına gidiş-dönüş transferi fiyata dahil.
+            Ramazan ve Şevval umresi fiyatlarını karşılaştırın. Sadece Bursa çıkışlı havalimanı transferi fiyata dahildir. Diğer şehirlerden gelen misafirlerimizi İstanbul’da havalimanında karşılıyoruz.
           </motion.p>
 
           {/* Trust badges row */}
