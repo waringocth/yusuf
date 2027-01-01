@@ -57,6 +57,15 @@ model Inquiry {
   program    String?
   channel    String?
   campaign   String?
+  gclid         String?
+  campaignId    String?
+  adGroupId     String?
+  keyword       String?
+  device        String?
+  landingPath   String?
+  adContent     String?
+  utmSource     String?
+  utmMedium     String?
   guests     Int?
   owner      String?
   status    InquiryStatus @default(NEW)

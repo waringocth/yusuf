@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, User, Phone, Mail, MessageSquare, Loader2, CheckCircle } from 'lucide-react';
-import { campaignHint } from '@/lib/crm';
+import { campaignHint, adInfo } from '@/lib/crm';
 import { trackInquirySuccess } from '@/lib/inquiryTracking';
 import { createInquiry } from '@/app/actions/inquiry';
 
@@ -31,7 +31,7 @@ export default function InquiryForm({ tourId, programTitle }: InquiryFormProps) 
 
     try {
       const res = await createInquiry({
-        campaign: campaignHint(),
+        campaign: campaignHint(), ad: adInfo(),
         tourId,
         ...formData,
         message: programTitle ? [programTitle, formData.message].join('\n') : formData.message,

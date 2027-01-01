@@ -2,13 +2,14 @@
 
 import prisma from '@/lib/prisma';
 import { Resend } from 'resend';
-import { detectProgram } from '@/lib/crm';
+import { detectProgram, cleanAdInfo, type AdInfo } from '@/lib/crm';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function createInquiry(data: {
   tourId?: number;
   campaign?: string;
+  ad?: AdInfo;
   name: string;
   phone: string;
   email?: string;
@@ -23,6 +24,7 @@ export async function createInquiry(data: {
     const inquiry=await prisma.inquiry.create({data:{
       name, phone, message, email:data.email?.trim()||null,
       tourId:data.tourId || null, channel:'Web formu', program,
+      ...cleanAdInfo(data.ad),
       campaign:data.campaign && /^[a-zA-Z0-9_-]{1,64}$/.test(data.campaign)?data.campaign:null
     }});
     try {

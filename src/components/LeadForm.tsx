@@ -5,7 +5,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Send, Phone, Mail, MapPin, Clock, Loader2 } from 'lucide-react';
-import { campaignHint } from '@/lib/crm';
+import { campaignHint, adInfo } from '@/lib/crm';
 import { trackInquirySuccess } from '@/lib/inquiryTracking';
 import { createInquiry } from '@/app/actions/inquiry';
 
@@ -50,7 +50,7 @@ ${formData.message}
 
     try {
       const res = await createInquiry({
-        campaign: campaignHint(),
+        campaign: campaignHint(), ad: adInfo(),
         name: formData.name,
         phone: formData.phone,
         email: formData.email,

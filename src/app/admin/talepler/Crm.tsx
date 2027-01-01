@@ -70,7 +70,7 @@ export default function Crm({initial}:{initial:{rows:Entry[],more:boolean}}){
     finally{setBusy(false)}
   }
   const first=period?day(new Date(now-(period-1)*86400000).toISOString()):'';
-  const subset=rows.filter(r=>(!first||day(r.createdAt)>=first)&&(!tour||(tour==='Ramazan'?r.program.startsWith(tour):r.program===tour))&&(!source||r.channel===source)&&(!q||simple([r.name,r.phone,phoneDigits(r.phone),r.email,r.message,r.notes,r.campaign,r.owner].join(' ')).includes(simple(q.trim()))));
+  const subset=rows.filter(r=>(!first||day(r.createdAt)>=first)&&(!tour||(tour==='Ramazan'?r.program.startsWith(tour):r.program===tour))&&(!source||r.channel===source)&&(!q||simple([r.name,r.phone,phoneDigits(r.phone),r.email,r.message,r.notes,r.campaign,r.owner,r.keyword,r.campaignId,r.adGroupId,r.adContent,r.gclid,r.landingPath].join(' ')).includes(simple(q.trim()))));
   const match=(r:Entry,key:string)=>key==='ALL'?r.stage!=='TEST':key==='DUE'?due(r,now):r.stage===key;
   const list=subset.filter(r=>match(r,stage));
   if(stage==='DUE')list.sort((a,b)=>a.followUp!.localeCompare(b.followUp!));
@@ -85,7 +85,7 @@ export default function Crm({initial}:{initial:{rows:Entry[],more:boolean}}){
     <button className="primary" onClick={()=>select(blank)}><Plus size={18}/>Yeni kayıt</button></div>
     <div className="metrics">{metrics.map(([key,title])=><button key={key} className={stage===key?'selected':''} onClick={()=>filter(key)}><span>{title}</span><b>{subset.filter(r=>match(r,key)).length}</b></button>)}</div>
     <section className="filters">
-      <label className="query"><Search size={17}/><input aria-label="Talep ara" placeholder="Ad, telefon, kampanya veya not ara" value={q} onChange={e=>search(e.target.value)}/></label>
+      <label className="query"><Search size={17}/><input aria-label="Talep ara" placeholder="Ad, telefon, kampanya, kelime veya not" value={q} onChange={e=>search(e.target.value)}/></label>
       <select aria-label="Program" value={tour} onChange={e=>setTour(e.target.value)}><option value="">Tüm programlar</option><Options values={['Ramazan',...programs.filter(x=>x!=='Ramazan')]}/></select>
       <select aria-label="Durum" value={stage} onChange={e=>filter(e.target.value)}><option value="ALL">Tüm durumlar</option><option value="DUE">Arama zamanı</option>{choices.map(([k,t])=><option value={k} key={k}>{t}</option>)}</select>
       <select aria-label="Kanal" value={source} onChange={e=>setSource(e.target.value)}><option value="">Tüm kanallar</option><Options values={channels}/></select>
@@ -96,7 +96,7 @@ export default function Crm({initial}:{initial:{rows:Entry[],more:boolean}}){
     <section className="records">{list.map(r=><article key={r.id}>
       <button className="record" onClick={()=>select(r)}>
         <span className="person"><b>{r.name}</b><span>{r.phone}</span></span>
-        <span className="details"><b>{r.program}</b><span>{r.channel}{r.campaign?' · '+r.campaign:''} · {stamp(r.createdAt)}</span></span>
+        <span className="details"><b>{r.program}</b><span>{r.channel}{r.campaign?' · '+r.campaign:''}{r.keyword?' · '+r.keyword:''} · {stamp(r.createdAt)}</span></span>
         <span className="state"><span className={'badge b'+r.stage}>{stages[r.stage]}</span>{r.guests&&<small><Users size={13}/>{r.guests} kişi</small>}</span>
         {r.followUp&&<span className={due(r,now)?'alarm late':'alarm'}><CalendarClock size={15}/>{stamp(r.followUp)}</span>}
         {(r.notes||r.message)&&<span className="excerpt">{r.notes||r.message}</span>}
@@ -110,7 +110,15 @@ export default function Crm({initial}:{initial:{rows:Entry[],more:boolean}}){
     <dialog ref={dialog} onCancel={e=>{e.preventDefault();if(!busy)open(null)}} aria-label="Müşteri kaydı">
     {edit&&<form onSubmit={e=>{e.preventDefault();void save()}}>
       <div className="bar"><h2>{edit.id?'Talep #'+edit.id:'Yeni kayıt'}</h2><button type="button" disabled={busy} aria-label="Kapat" onClick={()=>open(null)}><X size={20}/></button></div>
-      {edit.id>0&&<><Contact row={edit}/><p className="message">{[edit.email,edit.message,edit.campaign&&'Kampanya · '+edit.campaign].filter(Boolean).join('\n')||'Mesaj yok'}</p></>}
+      {edit.id>0&&<><Contact row={edit}/><p className="message" style={{overflowWrap:"anywhere"}}>{[edit.email,edit.message,edit.campaign&&'Kampanya · '+edit.campaign,
+        (edit.utmSource||edit.utmMedium)&&'Kaynak · '+[edit.utmSource,edit.utmMedium].filter(Boolean).join(' / '),
+        edit.campaignId&&'Kampanya kimliği · '+edit.campaignId,
+        edit.adGroupId&&'Reklam grubu kimliği · '+edit.adGroupId,
+        edit.adContent&&'İçerik · '+edit.adContent,
+        edit.keyword&&'Eşleşen anahtar kelime · '+edit.keyword,
+        edit.device&&'Cihaz · '+(edit.device==='m'?'Mobil':edit.device==='t'?'Tablet':'Bilgisayar'),
+        edit.landingPath&&'Form sayfası · '+edit.landingPath,
+        edit.gclid&&'GCLID · '+edit.gclid].filter(Boolean).join('\n')||'Mesaj yok'}</p></>}
       <div className="fields">
       <label>Ad soyad<input required maxLength={180} value={edit.name} onChange={e=>change({name:e.target.value})}/></label>
       <label>Telefon<input type="tel" required maxLength={50} value={edit.phone} onChange={e=>change({phone:e.target.value})}/></label>
