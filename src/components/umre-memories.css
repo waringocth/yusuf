@@ -1,0 +1,38 @@
+.guide-card{display:grid;grid-template-columns:34% 1fr;background:#fff;border:1px solid #dfe9ed;border-radius:24px;overflow:hidden;box-shadow:0 12px 32px #07374e0a}
+.guide-card>img{height:100%;width:100%;object-fit:cover;object-position:50% 28%;max-height:390px}
+.guide-card>div{align-self:center;padding:clamp(20px,2.2vw,36px)}
+.memory-label{display:block;font-size:11px;letter-spacing:.15em;font-weight:800;color:#056e81;margin-bottom:9px}
+.guide-card p{color:#475569;line-height:1.75;margin:10px 0 18px;font-size:15px}
+.guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.guide-links a,.memory-more{display:inline-flex;justify-content:center;align-items:center;gap:7px;font-size:13px;font-weight:700;min-height:44px;color:#075676}
+.guide-links a:first-child{background:#087651;color:white;padding:0 14px;border-radius:12px}
+.guide-links a:hover,.memory-more:hover{text-decoration:underline}
+.guide-home{grid-template-columns:min(33%,315px) 1fr;background:linear-gradient(105deg,#fff,#edf9fc)}
+.guide-home>div{max-width:720px}
+.guide-home>img{max-height:300px}
+.memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.memory-grid.compact{grid-template-columns:repeat(4,minmax(0,1fr))}
+.memory-grid button{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:16px;background:#0a3045;color:white;isolation:isolate}
+.memory-grid button:first-child:not(:only-child){grid-column:span 2;grid-row:span 2;aspect-ratio:auto;min-height:180px}
+.memory-grid button:only-child{grid-column:1/-1;aspect-ratio:16/9}
+.memory-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.memory-grid button>svg{position:absolute;right:10px;bottom:10px;filter:drop-shadow(0 1px 3px #000)}
+.memory-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;font-weight:700;background:#032538db;border-radius:50px;padding:12px 15px}
+.memory-more{margin-top:10px;border:1px solid #dbe7ef;border-radius:14px;background:white;padding:0 20px}
+.memories dialog{background:#071e2c;color:white;padding:0;margin:auto;width:min(950px,96vw);max-height:96dvh;border-radius:18px}
+.memories dialog::backdrop{background:#00131eee}
+.memories dialog img,.memories dialog video{width:100%;height:70dvh;object-fit:contain;background:#031622}
+.memory-controls{padding:4px 12px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.memory-controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.memory-controls button:hover{background:#ffffff25}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.memory-grid button:hover img{transform:scale(1.04)}}
+@media(max-width:700px){
+ .guide-card{grid-template-columns:1fr}
+ .guide-card>img{height:clamp(235px,72vw,350px);object-position:50% 25%}
+ .memory-grid,.memory-grid.compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .memory-grid:not(.expanded){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 8px}
+ .memory-grid:not(.expanded) button{flex:0 0 85%;scroll-snap-align:start;aspect-ratio:4/3}
+ .memory-grid:not(.expanded) button:only-child{flex-basis:100%}
+ .memory-grid.expanded button:first-child{aspect-ratio:16/9}
+ .memories dialog img,.memories dialog video{height:calc(95dvh - 110px)}
+}

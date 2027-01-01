@@ -1,3 +1,4 @@
+import { Guide, Memories } from './UmreMemories';
 import { phone, telephone, whatsappUrl } from '@/data/contact';
 import WhatsAppLogo from './WhatsAppLogo';
 import Image from 'next/image';
@@ -82,7 +83,7 @@ export default function UmreProgram({ program }: { program: Program }) {
           </div>
         </header>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 grid lg:grid-cols-12 gap-7 items-start">
-          <div className="lg:col-span-7 space-y-9">
+          <div className="lg:col-span-7 min-w-0 space-y-9">
             <section id="fiyatlar" className="scroll-mt-24 rounded-3xl bg-white shadow-xl shadow-slate-200/60 p-4 sm:p-8">
               <h2 className="card-title text-2xl sm:text-3xl">Oda seçenekleri ve fiyatlar</h2>
               <p className="mt-2 text-sm text-slate-600">Program başına kontenjan 55 kişidir.</p>
@@ -114,6 +115,7 @@ export default function UmreProgram({ program }: { program: Program }) {
                 <a href={telephone} className="btn-outline justify-center"><Phone size={17} />{phone}</a>
               </div>
             </section>
+            <Guide contact={whatsapp} />
             <section className="px-1">
               <h2 className="card-title text-2xl sm:text-3xl">Ulaşım ve konaklama</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -161,6 +163,7 @@ export default function UmreProgram({ program }: { program: Program }) {
                 {program.slug === 'sevval-umresi' && ' Taif gezisinin ücret durumunu ofisimizden öğrenebilirsiniz.'}
               </p>
             </section>
+            <Memories />
             <section id="sss" className="scroll-mt-24 px-1">
               <h2 className="card-title text-2xl sm:text-3xl">Sıkça sorulan sorular</h2>
               <div className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">

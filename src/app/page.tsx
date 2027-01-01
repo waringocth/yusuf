@@ -1,3 +1,4 @@
+import { HomeMemories } from '@/components/UmreMemories';
 import Navbar from '@/components/Navbar';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import Hero from '@/components/Hero';
@@ -40,6 +41,7 @@ export default async function HomePage() {
         <Suspense fallback={<div className="py-20 text-center">Turlar yükleniyor...</div>}>
           <FeaturedTours initialTours={tours.filter(t => t.category !== 'umre') as any} />
         </Suspense>
+        <HomeMemories />
         <ServicesSection />
         <StatsSection />
         <Testimonials />

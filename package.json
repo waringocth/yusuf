@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/umre-cover.mjs && next dev",
-    "build": "prisma generate && node scripts/umre-cover.mjs && next build && node scripts/crm-schema.mjs",
+    "dev": "node scripts/umre-cover.mjs && node scripts/umre-media.mjs && next dev",
+    "build": "prisma generate && node scripts/umre-cover.mjs && node scripts/umre-media.mjs && next build && node scripts/crm-schema.mjs",
     "crm:setup": "node scripts/crm-schema.mjs --apply",
     "postinstall": "prisma generate",
     "start": "next start",
@@ -30,5 +30,8 @@
     "tailwindcss": "^3.4.19",
     "tsx": "^4.21.0",
     "typescript": "~6.0.2"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/linux-x64": "4.1.0"
   }
 }
