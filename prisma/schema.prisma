@@ -51,6 +51,14 @@ model Inquiry {
   phone     String
   email     String?
   message   String?       @db.Text
+  stage      String?
+  notes      String?       @db.Text
+  followUp   DateTime?
+  program    String?
+  channel    String?
+  campaign   String?
+  guests     Int?
+  owner      String?
   status    InquiryStatus @default(NEW)
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt

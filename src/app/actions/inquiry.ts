@@ -2,106 +2,42 @@
 
 import prisma from '@/lib/prisma';
 import { Resend } from 'resend';
-import { revalidatePath } from 'next/cache';
+import { detectProgram } from '@/lib/crm';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function createInquiry(data: {
   tourId?: number;
+  campaign?: string;
   name: string;
   phone: string;
   email?: string;
   message?: string;
 }) {
   try {
-    console.log('Starting createInquiry with data:', data);
-
-    const inquiryData: any = {
-      name: data.name,
-      phone: data.phone,
-      email: data.email || undefined,
-      message: data.message || undefined,
-    };
-
-    // Use tourId directly (unchecked input) — avoids Prisma "Argument tour is missing" error
-    if (data.tourId && !isNaN(Number(data.tourId))) {
-      inquiryData.tourId = Number(data.tourId);
+    const name=data.name.trim(), phone=data.phone.trim(), message=data.message?.trim()||null;
+    if (!name || !phone || name.length>180 || phone.length>50 || (message?.length||0)>8000 || (data.email?.length||0)>320) {
+      return {success:false,error:'Ad, telefon ve mesaj alanlarını kontrol edin.'};
     }
-
-    const inquiry = await prisma.inquiry.create({
-      data: inquiryData,
-    });
-    
-    console.log('Inquiry created in DB successfully:', inquiry.id);
-
-    const adminEmail = 'yigitcankerimbusiness@gmail.com';
-    const tourTitle = (data.tourId && !isNaN(Number(data.tourId)))
-      ? `Tur #${data.tourId}`
-      : 'Genel İletişim Formu';
-
-    console.log('Sending email to:', adminEmail);
-
-    const resendResponse = await resend.emails.send({
-      from: 'Kılınç Turizm <onboarding@resend.dev>',
-      to: adminEmail,
-      subject: `Yeni Talep: ${tourTitle}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-          <h2 style="color: #1e3a8a;">Yeni Müşteri Talebi</h2>
-          <p><strong>İlgilenilen Konu:</strong> ${tourTitle}</p>
-          <div style="background-color: #f3f4f6; padding: 16px; border-radius: 8px; margin: 20px 0;">
-            <p style="margin: 0 0 10px 0;"><strong>Ad Soyad:</strong> ${inquiry.name}</p>
-            <p style="margin: 0 0 10px 0;"><strong>Telefon:</strong> ${inquiry.phone}</p>
-            <p style="margin: 0 0 10px 0;"><strong>E-posta:</strong> ${inquiry.email || '-'}</p>
-            <p style="margin: 0;"><strong>Mesaj:</strong><br/> ${inquiry.message || '-'}</p>
-          </div>
-          <p>Yönetim paneline giriş yaparak talepleri yönetebilirsiniz.</p>
-        </div>
-      `,
-    });
-
-    if (resendResponse.error) {
-      console.error('Resend API Error:', resendResponse.error);
-      // We still return success: true because the lead was saved to DB, 
-      // but maybe we want to inform the user or just log it.
-    } else {
-      console.log('Resend email sent successfully:', resendResponse.data);
+    const program=detectProgram(message);
+    const inquiry=await prisma.inquiry.create({data:{
+      name, phone, message, email:data.email?.trim()||null,
+      tourId:data.tourId || null, channel:'Web formu', program,
+      campaign:data.campaign && /^[a-zA-Z0-9_-]{1,64}$/.test(data.campaign)?data.campaign:null
+    }});
+    try {
+      const title=data.tourId?'Tur #'+inquiry.tourId:program;
+      const response=await resend.emails.send({
+        from:'Kılınç Turizm <onboarding@resend.dev>',to:'yigitcankerimbusiness@gmail.com',
+        subject:'Yeni Talep: '+title,
+        text:[title,name,phone,inquiry.email||'',message||'','https://www.kilincturizm.com/crm'].join('\n')
+      });
+      if (response.error) console.error('Talep bildirimi gönderilemedi',inquiry.id);
+    } catch {
+      console.error('Talep bildirimi gönderilemedi',inquiry.id);
     }
-
-    revalidatePath('/admin/talepler');
-    return { success: true };
-  } catch (error: any) {
-    console.error('Failed to create inquiry. Full error:', error);
-    return { success: false, error: error.message || 'Talebiniz alınırken bir hata oluştu. Lütfen telefon ile ulaşın.' };
-  }
-}
-
-export async function getInquiries() {
-  try {
-    return await prisma.inquiry.findMany({
-      include: {
-        tour: {
-          select: { title: true },
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-  } catch (error) {
-    console.error('Failed to get inquiries:', error);
-    return [];
-  }
-}
-
-export async function updateInquiryStatus(id: number, status: 'NEW' | 'CONTACTED' | 'CLOSED') {
-  try {
-    await prisma.inquiry.update({
-      where: { id },
-      data: { status },
-    });
-    revalidatePath('/admin/talepler');
-    return { success: true };
-  } catch (error) {
-    console.error('Failed to update inquiry status:', error);
-    return { success: false, error: 'Durum güncellenirken bir hata oluştu.' };
+    return {success:true};
+  } catch {
+    return {success:false,error:'Talebiniz kaydedilemedi. Lütfen tekrar deneyin veya bizi arayın.'};
   }
 }

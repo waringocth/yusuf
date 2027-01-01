@@ -1,4 +1,5 @@
 'use server';
+import { requireAdmin } from '@/lib/adminSession';
 
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
@@ -33,6 +34,7 @@ export async function updateAnnouncement(data: {
   bgColor: string;
   textColor: string;
 }) {
+  await requireAdmin();
   try {
     await prisma.announcement.update({
       where: { id: data.id },

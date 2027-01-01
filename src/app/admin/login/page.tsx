@@ -49,7 +49,7 @@ export default function AdminLogin() {
     const res = await verifyOtp(email, otp);
 
     if (res.success) {
-      router.push('/admin');
+      router.replace('/admin/talepler');
       router.refresh(); // Force refresh to apply middleware checks
     } else {
       setError(res.error || 'Kod hatalı veya süresi dolmuş.');

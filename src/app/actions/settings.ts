@@ -1,4 +1,5 @@
 'use server';
+import { requireAdmin } from '@/lib/adminSession';
 
 import { digits } from '@/data/contact';
 import prisma from '@/lib/prisma';
@@ -25,6 +26,7 @@ export async function getSettings(): Promise<Record<string, string>> {
 }
 
 export async function getSettingsWithMeta() {
+  await requireAdmin();
   try {
     // Seed defaults if not present
     for (const s of DEFAULT_SETTINGS) {
@@ -46,6 +48,7 @@ export async function getSettingsWithMeta() {
 }
 
 export async function updateSetting(key: string, value: string) {
+  await requireAdmin();
   try {
     await prisma.settings.upsert({
       where: { key },

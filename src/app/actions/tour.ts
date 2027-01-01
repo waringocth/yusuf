@@ -1,4 +1,5 @@
 'use server';
+import { requireAdmin } from '@/lib/adminSession';
 
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
@@ -46,6 +47,7 @@ export async function getTourBySlug(slug: string) {
 }
 
 export async function updateTour(id: number, data: any) {
+  await requireAdmin();
   try {
     // Remove id from data to avoid updating the primary key
     const { id: _, createdAt, updatedAt, ...updateData } = data;
@@ -69,6 +71,7 @@ export async function updateTour(id: number, data: any) {
 }
 
 export async function deleteTour(id: number) {
+  await requireAdmin();
   try {
     await prisma.tour.delete({
       where: { id }

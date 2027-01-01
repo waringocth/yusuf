@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/umre-cover.mjs && next dev",
-    "build": "prisma generate && node scripts/umre-cover.mjs && next build",
+    "build": "prisma generate && node scripts/umre-cover.mjs && next build && node scripts/crm-schema.mjs",
+    "crm:setup": "node scripts/crm-schema.mjs --apply",
     "postinstall": "prisma generate",
     "start": "next start",
     "lint": "next lint"

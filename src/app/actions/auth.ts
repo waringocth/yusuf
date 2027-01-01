@@ -2,7 +2,8 @@
 
 import prisma from '@/lib/prisma';
 import { Resend } from 'resend';
-import { cookies } from 'next/headers';
+import { randomInt } from 'node:crypto';
+import { startSession, endSession } from '@/lib/adminSession';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -17,8 +18,10 @@ export async function sendOtp(email: string) {
       return { success: false, error: 'Bu e-posta adresi yetkili değil.' };
     }
 
-    // Generate 6-digit OTP
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const recent = await prisma.verificationToken.findFirst({where:{email,createdAt:{gt:new Date(Date.now()-45000)}}});
+    if (recent) return { success:false,error:'Yeni kod istemeden önce 45 saniye bekleyin.' };
+    await prisma.verificationToken.deleteMany({where:{expiresAt:{lt:new Date()}}});
+    const otp = randomInt(100000,1000000).toString();
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes
 
     // Save token to DB (Delete old tokens for this email first)
@@ -70,36 +73,12 @@ export async function sendOtp(email: string) {
 
 export async function verifyOtp(email: string, token: string) {
   try {
-    const verificationToken = await prisma.verificationToken.findFirst({
-      where: {
-        email,
-        token,
-      },
-    });
-
-    if (!verificationToken) {
-      return { success: false, error: 'Girdiğiniz kod hatalı.' };
+    if (!/^\d{6}$/.test(token) || !await prisma.adminUser.findUnique({where:{email}})) {
+      return {success:false,error:'Geçersiz kod.'};
     }
-
-    if (new Date() > verificationToken.expiresAt) {
-      return { success: false, error: 'Girdiğiniz kodun süresi dolmuş. Lütfen yeni kod isteyin.' };
-    }
-
-    // Token is valid! Clean it up.
-    await prisma.verificationToken.delete({
-      where: { id: verificationToken.id },
-    });
-
-    // Create session cookie
-    const cookieStore = await cookies();
-    cookieStore.set('admin_session', email, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 1 week
-    });
-
+    const used = await prisma.verificationToken.deleteMany({where:{email,token,expiresAt:{gt:new Date()}}});
+    if (!used.count) return {success:false,error:'Kod hatalı veya süresi doldu.'};
+    await startSession(email);
     return { success: true };
   } catch (error) {
     console.error('Error in verifyOtp:', error);
@@ -108,6 +87,5 @@ export async function verifyOtp(email: string, token: string) {
 }
 
 export async function logout() {
-  const cookieStore = await cookies();
-  cookieStore.delete('admin_session');
+  await endSession();
 }
