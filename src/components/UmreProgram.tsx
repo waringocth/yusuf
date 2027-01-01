@@ -3,7 +3,7 @@ import { phone, telephone, whatsappUrl } from '@/data/contact';
 import WhatsAppLogo from './WhatsAppLogo';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, Phone, Plane, Expand, ChevronRight, Users, MapPin } from 'lucide-react';
+import { ArrowRight, Check, Phone, Plane, Expand, ChevronRight, Users, MapPin, ShieldCheck } from 'lucide-react';
 import { commonQuestions, type Program, usd } from '@/data/umre';
 import InquiryForm from './InquiryForm';
 import Navbar from './Navbar';
@@ -55,11 +55,20 @@ export default function UmreProgram({ program }: { program: Program }) {
           )}
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-900/30" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/65 via-transparent to-brand-950/40" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-24 sm:pb-28">
-            <nav aria-label="Sayfa yolu" className="flex items-center gap-2 text-sm text-white/90 mb-4">
-              <Link href="/" className="hover:underline">Ana Sayfa</Link><ChevronRight size={14} />
-              <Link href="/?category=umre#turlar" className="hover:underline">Umre Turları</Link>
-            </nav>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-20 sm:pb-28">
+            <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <nav aria-label="Sayfa yolu" className="flex items-center gap-2 text-sm text-white/90">
+                <Link href="/" className="hover:underline">Ana Sayfa</Link><ChevronRight size={14} />
+                <Link href="/?category=umre#turlar" className="hover:underline">Umre Turları</Link>
+              </nav>
+              <a href="https://online.tursab.org.tr/publicpages/embedded/agencysearch/"
+                target="_blank" rel="noopener noreferrer" title="TÜRSAB acente sorgulama"
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-200/40 bg-brand-950/70 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200">
+                <ShieldCheck size={17} className="text-emerald-300" aria-hidden="true" />
+                TÜRSAB Onaylı Acente
+                <span className="border-l border-white/30 pl-2 text-emerald-100">Üye No: 18086</span>
+              </a>
+            </div>
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
               {program.title} <span className="text-sky-200">2027</span>
             </h1>
