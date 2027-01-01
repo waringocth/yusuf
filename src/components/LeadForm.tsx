@@ -5,6 +5,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Send, Phone, Mail, MapPin, Clock, Loader2 } from 'lucide-react';
+import { trackInquirySuccess } from '@/lib/inquiryTracking';
 import { createInquiry } from '@/app/actions/inquiry';
 
 const tourOptions = [
@@ -56,6 +57,7 @@ ${formData.message}
 
       if (res.success) {
         setSubmitted(true);
+        trackInquirySuccess();
       } else {
         setError(res.error || 'Bir hata oluştu.');
       }

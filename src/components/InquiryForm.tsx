@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, User, Phone, Mail, MessageSquare, Loader2, CheckCircle } from 'lucide-react';
+import { trackInquirySuccess } from '@/lib/inquiryTracking';
 import { createInquiry } from '@/app/actions/inquiry';
 
 interface InquiryFormProps {
@@ -36,6 +37,7 @@ export default function InquiryForm({ tourId, programTitle }: InquiryFormProps) 
 
       if (res.success) {
         setIsSuccess(true);
+        trackInquirySuccess();
       } else {
         setError(res.error || 'Bir hata oluştu.');
       }
