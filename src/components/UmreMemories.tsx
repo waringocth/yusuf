@@ -22,7 +22,14 @@ export function Guide({contact,compact=false}:{contact?:string;compact?:boolean}
       <p>Kılınç Turizm’in 33 yıllık tecrübesiyle, Mekke ve Medine’deki ziyaretlerinizde Nejmettin Kılınç size rehberlik ediyor.</p>
       <div className="guide-links">
         <a href={contact||whatsappUrl+'?text='+encodeURIComponent('Merhaba, 2027 umre programlarınız hakkında bilgi alabilir miyim?')} target="_blank" rel="noopener noreferrer"><WhatsAppLogo size={19}/>WhatsApp’tan bilgi alın</a>
-        <a href="https://www.instagram.com/necmeddin_klnc1/" target="_blank" rel="noopener noreferrer">Instagram profili ↗</a>
+        <a href="https://www.instagram.com/necmeddin_klnc1/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <rect x="2" y="2" width="20" height="20" rx="6" />
+            <circle cx="12" cy="12" r="4.7" />
+            <circle cx="18.1" cy="5.9" r="1.25" fill="currentColor" stroke="none" />
+          </svg>
+          Instagram profili ↗
+        </a>
       </div>
     </div>
   </section>
