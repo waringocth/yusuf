@@ -33,12 +33,16 @@ export async function team(){
   return db.crmAccount.findMany({where:{adminEmail:null},select:{id:true,username:true,enabled:true,lastLogin:true},orderBy:{username:'asc'}});
 }
 
-export async function setLogin(target:number|'self'|'new',name:string,password:string){
+export async function setLogin(target:number|'self'|'new',name:string,password:string,previous?:string){
   const me=await requireCrm(true);
   const username=clean(name);
   if(!valid(username))return 'Kullanıcı adı 3–32 karakter olmalı. İngilizce harf, rakam, nokta, tire ve alt çizgi kullanın.';
   if(typeof password!=='string'||password.trim().length<12||password.length>128)return 'Şifre 12–128 karakter olmalı.';
-  if(target==='self'&&!me.otp)return 'Önce yönetici e-posta koduyla giriş yapın.';
+  if(target==='self'&&!me.otp){
+    if(me.email!=='local:admin'||username!==me.username||!previous)return 'Mevcut şifrenizi girin.';
+    const error=await signIn(me.username,previous);
+    if(error)return error;
+  }
   const salt=randomBytes(24).toString('hex');
   const passwordHash=salt+':'+(await derive(password,salt)).toString('hex');
   const data={username,passwordHash,failures:0,lockedUntil:null};
@@ -49,6 +53,7 @@ export async function setLogin(target:number|'self'|'new',name:string,password:s
       const result=await db.crmAccount.updateMany({where:{id:target,adminEmail:null,username},data:{...data,version:{increment:1}}});
       if(!result.count)return 'Kullanıcı bulunamadı.';
     }else return 'Geçersiz seçim.';
+    if(target==='self'&&!me.otp)await endSession();
     return '';
   }catch{return 'Hesap kaydedilemedi. Farklı bir kullanıcı adı deneyin.'}
 }

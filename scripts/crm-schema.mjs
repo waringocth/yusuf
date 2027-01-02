@@ -39,15 +39,21 @@ if (process.env.VERCEL_ENV === 'production' || process.argv.includes('--apply'))
         await tx.$executeRaw`CREATE TABLE IF NOT EXISTS "CrmMigration" ("key" TEXT PRIMARY KEY,"value" TEXT NOT NULL)`;
         const passwordHash=process.env.CRM_INITIAL_ADMIN_HASH;
         if(passwordHash && /^[a-f0-9]{48}:[a-f0-9]{128}$/.test(passwordHash)){
-          const owners=await tx.adminUser.findMany({select:{email:true},take:2});
+          const owners=await tx.adminUser.count();
           const existing=await tx.crmAccount.findUnique({where:{username:'admin'},select:{adminEmail:true}});
-          if(owners.length!==1 || existing && existing.adminEmail!==owners[0].email){
-            console.log('Admin setup skipped: ambiguous owner or username in use');
+          if(existing && !existing.adminEmail){
+            console.log('Admin setup skipped: staff username in use');
           } else {
             const first=await tx.$executeRaw`INSERT INTO "CrmMigration" ("key","value")
               VALUES ('adminLoginJan02','done') ON CONFLICT ("key") DO NOTHING`;
             if(first){
-              const adminEmail=owners[0].email;
+              const adminEmail=existing?.adminEmail||'local:admin';
+              if(!existing){
+                await tx.adminUser.create({data:{email:adminEmail}});
+                console.log('Dedicated admin created; prior admin count',owners);
+              }else if(!await tx.adminUser.findUnique({where:{email:adminEmail}})){
+                throw Error('Admin setup failed: inactive manager');
+              }
               const data={username:'admin',passwordHash,enabled:true,failures:0,lockedUntil:null};
               const result=await tx.crmAccount.upsert({where:{adminEmail},create:{...data,adminEmail},
                 update:{...data,version:{increment:1}}});

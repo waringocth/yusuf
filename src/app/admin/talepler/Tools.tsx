@@ -18,24 +18,25 @@ export function Accounts({me}:{me:Me}){
   try{
    const message=await fn();
    if(message){tell(message);return}
-   if(target==='self'&&me.otp&&editingSelf.current){location.reload();return}
+   if(target==='self'&&editingSelf.current){if(me.otp)location.reload();else location.replace('/admin/login?next=admin');return}
    update(await team());pick('new');tell('Değişiklik kaydedildi.');
   }catch{tell('İşlem tamamlanamadı. Oturumunuzu kontrol edin.')}finally{wait(false)}
  }
  const editingSelf=useRef(false);
  return <div className="panels">
  <section><h2>Hesap yönetimi</h2>
- {me.otp?<button className="older" onClick={()=>pick('self')}>Yönetici hesabım</button>:<a href="/admin/login">Yönetici şifresini değiştirmek için e-posta koduyla giriş yapın.</a>}
+ {me.otp||me.email==='local:admin'?<button className="older" onClick={()=>pick('self')}>Yönetici hesabım</button>:<a href="/admin/login">Yönetici şifresini değiştirmek için e-posta koduyla giriş yapın.</a>}
  <button onClick={()=>{pick('new');tell('')}}>+ Kullanıcı ekle</button>
  <form key={target} className="fields" onSubmit={e=>{
   e.preventDefault();const form=e.currentTarget;
   const data=new FormData(form);
   if(data.get('pass')!==data.get('again')){tell('Şifreler uyuşmuyor.');return}
   editingSelf.current=target==='self';
-  void run(async()=>{const error=await setLogin(target,String(data.get('name')),String(data.get('pass')));if(!error)form.reset();return error});
+  void run(async()=>{const error=await setLogin(target,String(data.get('name')),String(data.get('pass')),String(data.get('previous')||''));if(!error)form.reset();return error});
  }}>
  <b className="wide">{target==='self'?'Yönetici giriş bilgileri':current?'Şifreyi yenile':'Yeni ekip üyesi'}</b>
- <label className="wide">Kullanıcı adı<input name="name" autoComplete="off" autoCapitalize="none" readOnly={!!current} required minLength={3} maxLength={32} defaultValue={target==='self'?me.username:current?.username||''}/></label>
+ <label className="wide">Kullanıcı adı<input name="name" autoComplete="off" autoCapitalize="none" readOnly={!!current||(target==='self'&&!me.otp)} required minLength={3} maxLength={32} defaultValue={target==='self'?me.username:current?.username||''}/></label>
+ {target==='self'&&!me.otp&&<label className="wide">Mevcut şifre<input name="previous" type="password" required autoComplete="current-password"/></label>}
  <label className="wide">Yeni şifre<input name="pass" type="password" required minLength={12} maxLength={128} autoComplete="new-password" placeholder="En az 12 karakter"/></label>
  <label className="wide">Şifre tekrarı<input name="again" type="password" required minLength={12} maxLength={128} autoComplete="new-password"/></label>
  <button disabled={busy} className="primary wide">{busy?'Bekleyin…':'Kaydet'}</button></form>

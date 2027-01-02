@@ -9,7 +9,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendOtp(email: string) {
   try {
-    if(typeof email!=='string'||email.startsWith('crm:'))return {success:false,error:'Geçersiz adres.'};
+    if(typeof email!=='string'||email.includes(':'))return {success:false,error:'Geçersiz adres.'};
     const adminUser = await prisma.adminUser.findUnique({
       where: { email },
     });
@@ -73,7 +73,7 @@ export async function sendOtp(email: string) {
 
 export async function verifyOtp(email: string, token: string) {
   try {
-    if (typeof token!=='string'||typeof email!=='string'||email.startsWith('crm:')||!/^\d{6}$/.test(token) || !await prisma.adminUser.findUnique({where:{email}})) {
+    if (typeof token!=='string'||typeof email!=='string'||email.includes(':')||!/^\d{6}$/.test(token) || !await prisma.adminUser.findUnique({where:{email}})) {
       return {success:false,error:'Geçersiz kod.'};
     }
     const used = await prisma.verificationToken.deleteMany({where:{email,token,expiresAt:{gt:new Date()}}});
