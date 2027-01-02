@@ -10,7 +10,11 @@ export async function lookupSession(token:string|undefined) {
     where:{token:digest(token),expiresAt:{gt:new Date()},email:{startsWith:'session:'}}
   });
   if (!session) return null;
-  const key=session.email.slice(8);
+  return sessionUser(session.email);
+}
+export async function sessionUser(identity:string){
+  if(!identity.startsWith('session:'))return null;
+  const key=identity.slice(8);
   if(!key)return null;
   if(!key.startsWith('crm:')){
     const admin=await prisma.adminUser.findUnique({where:{email:key}});

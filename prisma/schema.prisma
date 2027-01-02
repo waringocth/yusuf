@@ -99,6 +99,7 @@ model AdminUser {
 }
 
 model VerificationToken {
+  subscriptions CrmPush[]
   id        Int      @id @default(autoincrement())
   email     String
   token     String
@@ -119,4 +120,11 @@ model CrmAccount {
   lockedUntil DateTime?
   lastLogin DateTime?
   createdAt DateTime @default(now())
+}
+
+model CrmPush {
+  endpoint String @id
+  sessionId Int
+  session VerificationToken @relation(fields:[sessionId], references:[id], onDelete:Cascade)
+  @@index([sessionId])
 }

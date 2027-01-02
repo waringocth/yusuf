@@ -6,6 +6,7 @@ import { listLeads, saveLead, moveLead } from '@/app/actions/crm';
 import { logout } from '@/app/actions/auth';
 import { type Entry, type Stage, phoneDigits, stages, channels, programs } from '@/lib/crm';
 import {Accounts,Trash,Reports,type Me} from './Tools';
+import Notifications from './Notifications';
 import './crm.css';
 
 const zone='Europe/Istanbul';
@@ -54,9 +55,14 @@ export default function Crm({initial,me}:{me:Me,initial:{rows:Entry[],more:boole
   useEffect(()=>{
     tick(Date.now());
     const check=()=>{if(!document.hidden)void refresh()};
+    const pushed=(e:MessageEvent)=>{
+      if(e.data?.type==='crm:open'){go('Talepler');reset()}
+      if(e.data?.type==='crm:form'||e.data?.type==='crm:open')check();
+    };
+    navigator.serviceWorker?.addEventListener('message',pushed);
     const id=setInterval(check,30000);
     document.addEventListener('visibilitychange',check);
-    return ()=>{clearInterval(id);document.removeEventListener('visibilitychange',check)};
+    return ()=>{navigator.serviceWorker?.removeEventListener('message',pushed);clearInterval(id);document.removeEventListener('visibilitychange',check)};
   },[]);
   useEffect(()=>{if(edit)dialog.current?.showModal();else dialog.current?.close()},[!!edit]);
   function select(r:Entry){fail('');open({...r})}
@@ -93,6 +99,7 @@ export default function Crm({initial,me}:{me:Me,initial:{rows:Entry[],more:boole
       <button aria-label="Çıkış yap" onClick={async()=>{await logout();window.location.replace('/admin/login')}}><LogOut size={18}/></button></nav>
     </div></header>
     <main>
+    <Notifications/>
     <div className="tabs">{['Talepler','Takip','Raporlar',...(me.manager?['Ekip','Çöp kutusu']:[])].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{go(t);reset();if(t==='Takip')setPeriod(0)}}>{t}</button>)}</div>
     {tab==='Ekip'&&me.manager?<Accounts me={me}/>:tab==='Çöp kutusu'&&me.manager?<Trash reload={()=>void refresh()}/>:<>
     <div className="bar"><h1>{tab==='Takip'?'Arama takvimi':tab==='Raporlar'?'Talep analizi':'Müşteri takibi'}</h1>

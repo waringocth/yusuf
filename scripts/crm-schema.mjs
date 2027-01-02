@@ -33,6 +33,11 @@ if (process.env.VERCEL_ENV === 'production' || process.argv.includes('--apply'))
         "version" INTEGER NOT NULL DEFAULT 1, "failures" INTEGER NOT NULL DEFAULT 0,
         "lockedUntil" TIMESTAMP(3), "lastLogin" TIMESTAMP(3),
         "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`;
+      await tx.$executeRaw`CREATE TABLE IF NOT EXISTS "CrmPush" (
+        "endpoint" TEXT PRIMARY KEY,
+        "sessionId" INTEGER NOT NULL REFERENCES "VerificationToken"("id") ON DELETE CASCADE)`;
+      await tx.$executeRaw`CREATE INDEX IF NOT EXISTS "CrmPush_sessionId_idx" ON "CrmPush"("sessionId")`;
+      await tx.crmPush.count();
       await tx.crmAccount.findFirst({select:{id:true,version:true}});
       await tx.inquiry.findFirst({ select: { stage:true, notes:true, followUp:true, program:true, channel:true, campaign:true, gclid:true, campaignId:true, adGroupId:true, keyword:true, device:true, landingPath:true, adContent:true, utmSource:true, utmMedium:true, guests:true, owner:true } });
       if (process.env.VERCEL_ENV === 'production') {

@@ -1,5 +1,7 @@
 'use server';
 
+import { after } from 'next/server';
+import { notifyForms } from '@/lib/crmPush';
 import prisma from '@/lib/prisma';
 import { Resend } from 'resend';
 import { detectProgram, cleanAdInfo, type AdInfo } from '@/lib/crm';
@@ -27,6 +29,9 @@ export async function createInquiry(data: {
       ...cleanAdInfo(data.ad),
       campaign:data.campaign && /^[a-zA-Z0-9_-]{1,64}$/.test(data.campaign)?data.campaign:null
     }});
+    try {
+      after(async()=>{try{await notifyForms()}catch{console.warn('CRM push unavailable')}});
+    }catch{console.warn('CRM push scheduling unavailable')}
     try {
       const title=data.tourId?'Tur #'+inquiry.tourId:program;
       const response=await resend.emails.send({

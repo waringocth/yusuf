@@ -7,3 +7,25 @@ self.addEventListener('fetch',event=>{
       {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})));
   }
 });
+self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('push',event=>{
+  event.waitUntil(Promise.all([
+    self.registration.showNotification('Kılınç CRM · Yeni form',{
+      body:'Yeni bir bilgi talebi geldi. Görmek için dokunun.',
+      icon:'/crm-icon/192',badge:'/favicon-96.png'
+    }),
+    self.clients.matchAll({type:'window'}).then(windows=>{
+      for(const w of windows)w.postMessage({type:'crm:form'});
+    })
+  ]));
+});
+self.addEventListener('notificationclick',event=>{
+  event.notification.close();
+  event.waitUntil((async()=>{
+    const windows=await self.clients.matchAll({type:'window'});
+    const app=windows.find(w=>new URL(w.url).pathname==='/admin/talepler');
+    if(app){await app.focus();app.postMessage({type:'crm:open'})}
+    else await self.clients.openWindow('/admin/talepler');
+  })());
+});
