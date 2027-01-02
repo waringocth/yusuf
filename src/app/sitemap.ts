@@ -3,8 +3,7 @@ import { programs } from '@/data/umre';
 import prisma from '@/lib/prisma';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Replace with actual domain
-  const baseUrl = 'https://kilincturizm.com';
+  const baseUrl = 'https://www.kilincturizm.com';
 
   // Fetch all tour slugs
   const tours = await prisma.tour.findMany({
@@ -26,16 +25,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Create static URLs
   const staticUrls: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
+      url: `${baseUrl}/`,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/admin/login`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.3,
     },
   ];
 
