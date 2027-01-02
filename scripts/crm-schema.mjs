@@ -7,6 +7,7 @@ if (process.env.VERCEL_ENV === 'production' || process.argv.includes('--apply'))
   try {
     await db.$transaction(async tx => {
       await tx.$executeRaw`SET LOCAL lock_timeout = '3s'`;
+      await tx.$executeRaw`CREATE TABLE IF NOT EXISTS "AdsFeed" (id INTEGER PRIMARY KEY, "hash" TEXT, "report" JSONB)`;
       await tx.$executeRaw`ALTER TABLE "Inquiry"
         ADD COLUMN IF NOT EXISTS "deletedAt" TIMESTAMP(3),
         ADD COLUMN IF NOT EXISTS "deletedBy" TEXT,
