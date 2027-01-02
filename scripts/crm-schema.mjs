@@ -37,6 +37,27 @@ if (process.env.VERCEL_ENV === 'production' || process.argv.includes('--apply'))
       await tx.inquiry.findFirst({ select: { stage:true, notes:true, followUp:true, program:true, channel:true, campaign:true, gclid:true, campaignId:true, adGroupId:true, keyword:true, device:true, landingPath:true, adContent:true, utmSource:true, utmMedium:true, guests:true, owner:true } });
       if (process.env.VERCEL_ENV === 'production') {
         await tx.$executeRaw`CREATE TABLE IF NOT EXISTS "CrmMigration" ("key" TEXT PRIMARY KEY,"value" TEXT NOT NULL)`;
+        const passwordHash=process.env.CRM_INITIAL_ADMIN_HASH;
+        if(passwordHash && /^[a-f0-9]{48}:[a-f0-9]{128}$/.test(passwordHash)){
+          const owners=await tx.adminUser.findMany({select:{email:true},take:2});
+          const existing=await tx.crmAccount.findUnique({where:{username:'admin'},select:{adminEmail:true}});
+          if(owners.length!==1 || existing && existing.adminEmail!==owners[0].email){
+            console.log('Admin setup skipped: ambiguous owner or username in use');
+          } else {
+            const first=await tx.$executeRaw`INSERT INTO "CrmMigration" ("key","value")
+              VALUES ('adminLoginJan02','done') ON CONFLICT ("key") DO NOTHING`;
+            if(first){
+              const adminEmail=owners[0].email;
+              const data={username:'admin',passwordHash,enabled:true,failures:0,lockedUntil:null};
+              const result=await tx.crmAccount.upsert({where:{adminEmail},create:{...data,adminEmail},
+                update:{...data,version:{increment:1}}});
+              await tx.verificationToken.deleteMany({where:{email:'session:'+adminEmail}});
+              const saved=await tx.crmAccount.findUniqueOrThrow({where:{id:result.id}});
+              if(saved.passwordHash!==passwordHash||!saved.enabled||saved.adminEmail!==adminEmail)throw Error('Admin setup failed');
+              console.log('Admin login verified');
+            }
+          }
+        }
         const once=await tx.$executeRaw`INSERT INTO "CrmMigration" ("key","value")
           VALUES ('crmArchiveJan02','done') ON CONFLICT ("key") DO NOTHING`;
         if(once) {

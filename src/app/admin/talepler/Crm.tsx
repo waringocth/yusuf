@@ -89,7 +89,7 @@ export default function Crm({initial,me}:{me:Me,initial:{rows:Entry[],more:boole
   const reset=()=>{search('');filter('ALL');setPeriod(0);setTour('');setSource('')};
   return <div className="kcrm">
     <header><div><a href="/crm" className="identity">KILINÇ <span>TURİZM</span></a>
-      <nav><span>{me.username||'Yönetici'}</span>{me.otp&&<a href="/admin">Yönetim <ArrowUpRight size={15}/></a>}
+      <nav><span>{me.username||'Yönetici'}</span>{me.manager&&<a href="/admin">Yönetim <ArrowUpRight size={15}/></a>}
       <button aria-label="Çıkış yap" onClick={async()=>{await logout();window.location.replace('/admin/login')}}><LogOut size={18}/></button></nav>
     </div></header>
     <main>

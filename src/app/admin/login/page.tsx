@@ -28,7 +28,7 @@ export default function Login(){
           const r=await verifyOtp(email,get('code'));
           if(!r.success){fail(r.error||'Kod geçersiz.');return}
         }
-        location.replace('/admin/talepler');
+        location.replace(new URLSearchParams(location.search).get('next')==='admin'?'/admin':'/admin/talepler');
       }catch{fail('Giriş yapılamadı. Bağlantınızı kontrol edin.')}finally{wait(false)}
     }}>
     {normal?<><label className="wide">Kullanıcı adı<input autoCapitalize="none" autoComplete="username" name="username" required maxLength={32}/></label>
