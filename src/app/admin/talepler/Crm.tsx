@@ -6,6 +6,7 @@ import { listLeads, saveLead, moveLead } from '@/app/actions/crm';
 import { logout } from '@/app/actions/auth';
 import { campaignName, type Entry, type Stage, phoneDigits, stages, channels, programs } from '@/lib/crm';
 import {Accounts,Trash,Reports,type Me} from './Tools';
+import Ads from './Ads';
 import Notifications from './Notifications';
 import './crm.css';
 
@@ -100,8 +101,8 @@ export default function Crm({initial,me}:{me:Me,initial:{rows:Entry[],more:boole
     </div></header>
     <main>
     <Notifications/>
-    <div className="tabs">{['Talepler','Takip','Raporlar',...(me.manager?['Ekip','Çöp kutusu']:[])].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{go(t);reset();if(t==='Takip')setPeriod(0)}}>{t}</button>)}</div>
-    {tab==='Ekip'&&me.manager?<Accounts me={me}/>:tab==='Çöp kutusu'&&me.manager?<Trash reload={()=>void refresh()}/>:<>
+    <div className="tabs">{['Talepler','Takip','Raporlar',...(me.manager?['Google Ads','Ekip','Çöp kutusu']:[])].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{go(t);reset();if(t==='Takip')setPeriod(0)}}>{t}</button>)}</div>
+    {tab==='Google Ads'&&me.manager?<Ads/>:tab==='Ekip'&&me.manager?<Accounts me={me}/>:tab==='Çöp kutusu'&&me.manager?<Trash reload={()=>void refresh()}/>:<>
     <div className="bar"><h1>{tab==='Takip'?'Arama takvimi':tab==='Raporlar'?'Talep analizi':'Müşteri takibi'}</h1>
     <button onClick={()=>void refresh()} aria-label="Yenile" disabled={loading}><RefreshCw className={loading?'animate-spin':''} size={17}/></button>
     <button className="primary" onClick={()=>select(blank)}><Plus size={18}/>Yeni kayıt</button></div>
