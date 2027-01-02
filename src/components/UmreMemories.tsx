@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Play, X } from 'lucide-react';
 import { whatsappUrl } from '@/data/contact';
 import WhatsAppLogo from './WhatsAppLogo';
+import { videoEvent } from '@/lib/inquiryTracking';
 import media from '@/data/umre-media.json';
 import './umre-memories.css';
 
@@ -73,7 +74,10 @@ export function Memories({compact=false}:{compact?:boolean}){
           <span>Önceki kafilelerimiz</span>
           <button type="button" aria-label="Kapat" onClick={()=>dialog.current?.close()}><X/></button>
         </div>
-        {current.video?<video key={current.src} src={current.src} poster={current.preview} playsInline controls autoPlay preload="none"/>:
+        {current.video?<video key={current.src}
+          onPlaying={e=>videoEvent(e.currentTarget,'playing','kafile_'+(clips.indexOf(current)+1))}
+          onTimeUpdate={e=>videoEvent(e.currentTarget,'progress','kafile_'+(clips.indexOf(current)+1))}
+          onEnded={e=>videoEvent(e.currentTarget,'ended','kafile_'+(clips.indexOf(current)+1))} src={current.src} poster={current.preview} playsInline controls autoPlay preload="none"/>:
           <img src={current.src} alt={'Kılınç Turizm umre kafilesi · '+(index+1)}/>}
         <div className="memory-controls">
           <button type="button" disabled={items.length===1} aria-label="Önceki" onClick={()=>move(-1)}><ChevronLeft/></button>

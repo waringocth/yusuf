@@ -13,10 +13,6 @@ export function phoneDigits(s:string){
   if(num.length===11 && num.startsWith('0')) return '90'+num.slice(1);
   return num.length===10?'90'+num:num;
 }
-export function campaignHint(){
-  const v=new URLSearchParams(window.location.search).get('utm_campaign');
-  return v && /^[a-zA-Z0-9_-]{1,64}$/.test(v)?v:undefined;
-}
 export type AdInfo = Partial<Record<'gclid'|'campaignId'|'adGroupId'|'keyword'|'device'|'landingPath'|'adContent'|'utmSource'|'utmMedium',string|null>>;
 
 export function cleanAdInfo(input?:AdInfo):AdInfo {
@@ -33,16 +29,39 @@ export function cleanAdInfo(input?:AdInfo):AdInfo {
   };
 }
 
-export function adInfo(){
+
+export function campaignLabel(v:unknown) {
+  return typeof v==='string' && /^[\p{L}\p{M}0-9 _().|+-]{1,120}$/u.test(v)?v.trim()||undefined:undefined;
+}
+
+// Keep the latest tagged visit for this tab, including internal navigation.
+export function attribution(){
   const p=new URLSearchParams(window.location.search);
-  return cleanAdInfo({
-    campaignId:p.get('campaignid'),adGroupId:p.get('adgroupid'),
+  const campaign=campaignLabel(p.get('utm_campaign'));
+  const ad=cleanAdInfo({
+    campaignId:p.get('campaignid')||p.get('campaign_id')||p.get('utm_id')||campaign,
+    adGroupId:p.get('adgroupid')||p.get('adgroup_id'),
     keyword:p.get('keyword')||p.get('utm_term'),device:p.get('device'),
     gclid:p.get('gclid'),landingPath:window.location.pathname,
     utmSource:p.get('utm_source'),utmMedium:p.get('utm_medium'),adContent:p.get('utm_content')
   });
+  const key='kilinc.visit.v1';
+  try {
+    if (campaign||ad.gclid||ad.campaignId||ad.utmSource||ad.utmMedium||ad.keyword||ad.adGroupId||ad.adContent||p.has('wbraid')||p.has('gbraid')) {
+      sessionStorage.setItem(key,JSON.stringify({campaign,ad,at:Date.now()}));
+    } else {
+      const prior=JSON.parse(sessionStorage.getItem(key)||'null');
+      if(prior && Date.now()-prior.at<86400000) return {campaign:campaignLabel(prior.campaign),ad:cleanAdInfo(prior.ad)};
+    }
+  }catch{/* The current URL still works with storage disabled. */}
+  return {campaign,ad};
+}
+
+export function campaignName(r:Entry){
+  return r.campaignId==='24689068763'?'Bursa':r.campaignId==='24684063084'?'Türkiye (Bursa hariç)':r.campaign||r.campaignId||(r.gclid?'Google Ads':'Kampanya bilgisi yok');
 }
 export type Entry=AdInfo & {
+  depositAt?:string|null; bookedAt?:string|null; depositUsd?:number|null; saleUsd?:number|null;
   id:number; name:string; phone:string; email:string|null; message:string|null;
   program:string; channel:string; campaign:string|null; owner:string|null; guests:number|null;
   notes:string|null; stage:Stage; followUp:string|null; createdAt:string; updatedAt:string;

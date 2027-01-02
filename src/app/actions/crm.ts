@@ -8,7 +8,7 @@ import type { Inquiry } from '@prisma/client';
 function serialize(i:Inquiry):Entry {
   const stage=i.stage && Object.hasOwn(stages,i.stage)?i.stage as Stage:
     /^TEST GTM/i.test(i.name)?'TEST':i.status;
-  return {...i,stage,program:i.program||detectProgram(i.message),channel:i.channel||channels[0],
+  return {...i,stage,depositAt:i.depositAt?.toISOString()??null,bookedAt:i.bookedAt?.toISOString()??null,program:i.program||detectProgram(i.message),channel:i.channel||channels[0],
     createdAt:i.createdAt.toISOString(),updatedAt:i.updatedAt.toISOString(),followUp:i.followUp?.toISOString()||null};
 }
 export async function listLeads(before?:number, since?:string) {
@@ -20,7 +20,7 @@ export async function listLeads(before?:number, since?:string) {
   return {rows:(since?rows:rows.slice(0,150)).filter(r=>!r.deletedAt).map(serialize),
     removed:rows.filter(r=>r.deletedAt).map(r=>r.id),more:rows.length>150};
 }
-type Edit=Pick<Entry,'id'|'updatedAt'|'name'|'phone'|'program'|'channel'|'stage'|'notes'|'followUp'|'guests'>;
+type Edit=Pick<Entry,'id'|'updatedAt'|'name'|'phone'|'program'|'channel'|'stage'|'notes'|'followUp'|'guests'|'depositUsd'|'saleUsd'>;
 export async function saveLead(v:Edit) {
   const admin=await requireCrm();
   if(!Number.isSafeInteger(v.id)||v.id<0)return {error:'Geçersiz kayıt.'};
@@ -31,8 +31,15 @@ export async function saveLead(v:Edit) {
      (v.followUp&&!Number.isFinite(Date.parse(v.followUp)))||(v.stage==='FOLLOW'&&!v.followUp)) {
     return {error:'Bilgileri kontrol edin. Tekrar arama için tarih ve saat seçin.'};
   }
+  const prior=v.id?await prisma.inquiry.findUnique({where:{id:v.id},select:{stage:true,bookedAt:true,depositAt:true,depositUsd:true,saleUsd:true}}):null;
+  const depositUsd=v.depositUsd===undefined?prior?.depositUsd??null:v.depositUsd;
+  const saleUsd=v.saleUsd===undefined?prior?.saleUsd??null:v.saleUsd;
+  if([depositUsd,saleUsd].some(n=>n!==null&&(!Number.isSafeInteger(n)||n<1||n>10000000))||
+     (depositUsd&&saleUsd&&depositUsd>saleUsd))return {error:'Pozitif tam dolar girin. Kapora satış tutarını aşamaz.'};
+  const bookedAt=prior?.bookedAt??(v.stage==='BOOKED'&&prior?.stage!=='BOOKED'?new Date():null);
+  const depositAt=prior?.depositAt??(v.stage==='DEPOSIT'&&prior?.stage!=='DEPOSIT'?new Date():null);
   const status:'NEW'|'CONTACTED'|'CLOSED'=v.stage==='NEW'?'NEW':['CLOSED','TEST','BOOKED'].includes(v.stage)?'CLOSED':'CONTACTED';
-  const data={name,phone,program:v.program,channel:v.channel,stage:v.stage,status,notes,
+  const data={depositUsd,saleUsd,depositAt,bookedAt,name,phone,program:v.program,channel:v.channel,stage:v.stage,status,notes,
     guests:v.guests,owner:admin.username||admin.email,followUp:status!=='CLOSED'&&v.followUp?new Date(v.followUp):null};
   try {
     const row=v.id?await prisma.inquiry.update({where:{id:v.id,deletedAt:null,updatedAt:new Date(v.updatedAt)},data}):await prisma.inquiry.create({data});

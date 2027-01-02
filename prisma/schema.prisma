@@ -59,6 +59,10 @@ model Inquiry {
   program    String?
   channel    String?
   campaign   String?
+  depositAt DateTime?
+  bookedAt DateTime?
+  depositUsd Int?
+  saleUsd Int?
   gclid         String?
   campaignId    String?
   adGroupId     String?

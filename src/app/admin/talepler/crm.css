@@ -99,3 +99,12 @@
 .kcrm nav span{overflow:hidden;text-overflow:ellipsis;max-width:24vw;white-space:nowrap}
 .kcrm .panels a{display:block;color:#006761;text-decoration:underline}
 @media(max-width:740px){.kcrm .panels{grid-template-columns:1fr}.kcrm .tabs button{font-size:12px;padding:0 6px;flex:auto}.kcrm nav{gap:4px}.kcrm nav span{max-width:18vw}.kcrm .bar h1{font-size:18px}.kcrm footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+
+.kcrm .sales{grid-column:1/-1}
+.kcrm .sales table{width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.kcrm .sales th,.kcrm .sales td{padding:12px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.kcrm .sales th:first-child{text-align:left;white-space:normal;min-width:150px;overflow-wrap:anywhere}
+.kcrm .sales thead{color:#10645e;background:#eef8f6}
+.kcrm .sales p{font-size:13px}
+.kcrm .sales summary{cursor:pointer;font-weight:600;color:#006761}
+.kcrm .sales input{margin:8px;padding:8px;border:1px solid var(--line);border-radius:8px;max-width:95%}

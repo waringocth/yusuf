@@ -1,3 +1,4 @@
+import VisitTracking from '@/components/VisitTracking';
 import type { Metadata } from 'next';
 import './globals.css';
 import { Plus_Jakarta_Sans, Playfair_Display } from 'next/font/google';
@@ -93,6 +94,7 @@ fbq('track', 'PageView');}`,
         )}
       </head>
       <body>
+        <VisitTracking />
         {/* GTM NoScript fallback */}
         {gtmId && (
           <noscript>

@@ -2,7 +2,7 @@
 import {useState,useEffect,useRef} from 'react';
 import {team,toggleAccount,setLogin} from '@/app/actions/accounts';
 import {moveLead,trashList} from '@/app/actions/crm';
-import {type Entry,stages} from '@/lib/crm';
+import {type Entry,stages,campaignName} from '@/lib/crm';
 
 export type Me={username:string,email:string,manager:boolean,otp:boolean};
 const date=(d:Date|null)=>d?d.toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',dateStyle:'short',timeStyle:'short'}):'Henüz giriş yok';
@@ -65,7 +65,9 @@ export function Trash({reload}:{reload:()=>void}){
  }}>Geri al</button></div>)}</section>
 }
 
-export function Reports({rows}:{rows:Entry[]}){
+import Sales from './Sales';
+
+export function Reports({rows,manager}:{rows:Entry[],manager:boolean}){
  const total=rows.length;
  const group=(name:string,fn:(r:Entry)=>string)=>{
  const counts=new Map<string,number>();
@@ -75,11 +77,12 @@ export function Reports({rows}:{rows:Entry[]}){
  };
  if(!total)return <div className="empty">Bu seçimde raporlanacak kayıt yok.</div>;
  return <div className="panels">
+ <Sales rows={rows} manager={manager}/>
  {group('Programlar',r=>r.program)}
  {group('Talep durumu',r=>stages[r.stage])}
  {group('Başvuru kanalları',r=>r.channel)}
  {group('Son düzenleyen',r=>r.owner||'Henüz işlem yok')}
- {group('Kampanyalar',r=>r.campaignId==='24689068763'?'Bursa':r.campaignId==='24684063084'?'Türkiye (Bursa hariç)':r.campaign||r.campaignId||'Kampanya bilgisi yok')}
+ {group('Kampanyalar',campaignName)}
  {group('Anahtar kelimeler',r=>r.keyword||'Kelime bilgisi yok')}
  </div>
 }

@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, User, Phone, Mail, MessageSquare, Loader2, CheckCircle } from 'lucide-react';
-import { campaignHint, adInfo } from '@/lib/crm';
-import { trackInquirySuccess } from '@/lib/inquiryTracking';
+import { attribution } from '@/lib/crm';
+import { useInquiryTracking, trackInquirySuccess } from '@/lib/inquiryTracking';
 import { createInquiry } from '@/app/actions/inquiry';
 
 interface InquiryFormProps {
@@ -24,14 +24,16 @@ export default function InquiryForm({ tourId, programTitle }: InquiryFormProps) 
     message: '',
   });
 
+  const tracking=useInquiryTracking('program');
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    tracking.pending();
     setIsSubmitting(true);
     setError('');
 
     try {
       const res = await createInquiry({
-        campaign: campaignHint(), ad: adInfo(),
+        ...attribution(),
         tourId,
         ...formData,
         message: programTitle ? [programTitle, formData.message].join('\n') : formData.message,
@@ -39,6 +41,7 @@ export default function InquiryForm({ tourId, programTitle }: InquiryFormProps) 
 
       if (res.success) {
         setIsSuccess(true);
+        tracking.success();
         trackInquirySuccess();
       } else {
         setError(res.error || 'Bir hata oluştu.');
@@ -47,6 +50,7 @@ export default function InquiryForm({ tourId, programTitle }: InquiryFormProps) 
       console.error('Action call failed:', err);
       setError(err.message || 'Sunucuya bağlanılamadı.');
     } finally {
+      tracking.settled();
       setIsSubmitting(false);
     }
   };
@@ -79,7 +83,7 @@ export default function InquiryForm({ tourId, programTitle }: InquiryFormProps) 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onSubmit={handleSubmit}
+            onInput={tracking.start} onSubmit={handleSubmit}
             className="space-y-4"
           >
             <div>

@@ -5,8 +5,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Send, Phone, Mail, MapPin, Clock, Loader2 } from 'lucide-react';
-import { campaignHint, adInfo } from '@/lib/crm';
-import { trackInquirySuccess } from '@/lib/inquiryTracking';
+import { attribution } from '@/lib/crm';
+import { useInquiryTracking, trackInquirySuccess } from '@/lib/inquiryTracking';
 import { createInquiry } from '@/app/actions/inquiry';
 
 const tourOptions = [
@@ -36,8 +36,10 @@ export default function LeadForm() {
     message: ''
   });
 
+  const tracking=useInquiryTracking('home');
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    tracking.pending();
     setLoading(true);
     setError('');
 
@@ -50,7 +52,7 @@ ${formData.message}
 
     try {
       const res = await createInquiry({
-        campaign: campaignHint(), ad: adInfo(),
+        ...attribution(),
         name: formData.name,
         phone: formData.phone,
         email: formData.email,
@@ -59,6 +61,7 @@ ${formData.message}
 
       if (res.success) {
         setSubmitted(true);
+        tracking.success();
         trackInquirySuccess();
       } else {
         setError(res.error || 'Bir hata oluştu.');
@@ -67,6 +70,7 @@ ${formData.message}
       console.error('Form submission failed:', err);
       setError('Sunucuya bağlanılamadı. Lütfen tekrar deneyin.');
     } finally {
+      tracking.settled();
       setLoading(false);
     }
   };
@@ -116,7 +120,7 @@ ${formData.message}
                 <button onClick={() => { setSubmitted(false); setFormData({name:'',phone:'',email:'',tourPreference:'',date:'',message:''}); }} className="mt-6 px-6 py-2.5 rounded-xl border-2 border-brand-200 text-brand-700 font-semibold hover:bg-brand-50 transition-colors">Yeni Talep Oluştur</button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onInput={tracking.start} onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Ad Soyad *</label>

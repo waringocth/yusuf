@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import { Phone, MessageCircle, RefreshCw, X, Plus, Search, LogOut, CalendarClock, Check, Users, ArrowUpRight } from 'lucide-react';
 import { listLeads, saveLead, moveLead } from '@/app/actions/crm';
 import { logout } from '@/app/actions/auth';
-import { type Entry, type Stage, phoneDigits, stages, channels, programs } from '@/lib/crm';
+import { campaignName, type Entry, type Stage, phoneDigits, stages, channels, programs } from '@/lib/crm';
 import {Accounts,Trash,Reports,type Me} from './Tools';
 import Notifications from './Notifications';
 import './crm.css';
@@ -87,7 +87,7 @@ export default function Crm({initial,me}:{me:Me,initial:{rows:Entry[],more:boole
     }catch{fail('Form silinemedi.')}finally{setBusy(false)}
   }
   const first=period?day(new Date(now-(period-1)*86400000).toISOString()):'';
-  const subset=rows.filter(r=>(!first||day(r.createdAt)>=first)&&(!tour||(tour==='Ramazan'?r.program.startsWith(tour):r.program===tour))&&(!source||r.channel===source)&&(!q||simple([r.name,r.phone,phoneDigits(r.phone),r.email,r.message,r.notes,r.campaign,r.owner,r.keyword,r.campaignId,r.adGroupId,r.adContent,r.gclid,r.landingPath].join(' ')).includes(simple(q.trim()))));
+  const subset=rows.filter(r=>(!first||day(r.createdAt)>=first)&&(!tour||(tour==='Ramazan'?r.program.startsWith(tour):r.program===tour))&&(!source||r.channel===source)&&(!q||simple([r.name,r.phone,phoneDigits(r.phone),r.email,r.message,r.notes,campaignName(r),r.utmSource,r.utmMedium,r.campaign,r.owner,r.keyword,r.campaignId,r.adGroupId,r.adContent,r.gclid,r.landingPath].join(' ')).includes(simple(q.trim()))));
   const match=(r:Entry,key:string)=>key==='ALL'?r.stage!=='TEST':key==='DUE'?due(r,now):r.stage===key;
   const list=subset.filter(r=>match(r,stage));
   if(tab==='Takip')list.splice(0,list.length,...subset.filter(r=>r.followUp&&r.stage!=='TEST').sort((a,b)=>a.followUp!.localeCompare(b.followUp!)));
@@ -115,10 +115,10 @@ export default function Crm({initial,me}:{me:Me,initial:{rows:Entry[],more:boole
     </section>
     <div className="summary"><span>{list.length} talep {more?'· Yalnız yüklenen kayıtlar':''}</span><button onClick={reset}>Filtreleri sıfırla</button></div>
     {notice&&<p role="status">{notice} {notice!=='Kaydedildi'&&<a href="/admin/login">Giriş yap</a>}</p>}
-    {tab==='Raporlar'?<Reports rows={list}/>:<section className="records">{list.map(r=><article key={r.id}>
+    {tab==='Raporlar'?<Reports rows={list} manager={me.manager}/>:<section className="records">{list.map(r=><article key={r.id}>
       <button className="record" onClick={()=>select(r)}>
         <span className="person"><b>{r.name}</b><span>{r.phone}</span></span>
-        <span className="details"><b>{r.program}</b><span>{r.channel}{r.campaign?' · '+r.campaign:''}{r.keyword?' · '+r.keyword:''} · {stamp(r.createdAt)}</span></span>
+        <span className="details"><b>{r.program}</b><span>{r.channel}{(r.campaign||r.campaignId||r.gclid)?' · '+campaignName(r):''}{r.keyword?' · '+r.keyword:''} · {stamp(r.createdAt)}</span></span>
         <span className="state"><span className={'badge b'+r.stage}>{stages[r.stage]}</span>{r.guests&&<small><Users size={13}/>{r.guests} kişi</small>}</span>
         {r.followUp&&<span className={due(r,now)?'alarm late':'alarm'}><CalendarClock size={15}/>{stamp(r.followUp)}</span>}
         {(r.notes||r.message)&&<span className="excerpt">{r.notes||r.message}</span>}
@@ -140,7 +140,7 @@ export default function Crm({initial,me}:{me:Me,initial:{rows:Entry[],more:boole
         edit.adContent&&'İçerik · '+edit.adContent,
         edit.keyword&&'Eşleşen anahtar kelime · '+edit.keyword,
         edit.device&&'Cihaz · '+(edit.device==='m'?'Mobil':edit.device==='t'?'Tablet':'Bilgisayar'),
-        edit.landingPath&&'Form sayfası · '+edit.landingPath,
+        edit.landingPath&&'Açılış sayfası · '+edit.landingPath,
         edit.gclid&&'GCLID · '+edit.gclid].filter(Boolean).join('\n')||'Mesaj yok'}</p></>}
       <div className="fields">
       <label>Ad soyad<input required maxLength={180} value={edit.name} onChange={e=>change({name:e.target.value})}/></label>
@@ -151,6 +151,13 @@ export default function Crm({initial,me}:{me:Me,initial:{rows:Entry[],more:boole
       <label className="wide">Durum<select value={edit.stage} onChange={e=>change({stage:e.target.value as Stage,followUp:null})}>{choices.map(([k,t])=><option key={k} value={k}>{t}</option>)}</select></label>
       {!['BOOKED','CLOSED','TEST'].includes(edit.stage)&&<label className="wide">Tekrar arama · Türkiye saati<input type="datetime-local" required={edit.stage==='FOLLOW'} value={edit.followUp?local(edit.followUp):''} onChange={e=>change({followUp:e.target.value?new Date(e.target.value+':00+03:00').toISOString():null})}/></label>}
       {!['BOOKED','CLOSED','TEST'].includes(edit.stage)&&<div className="wide"><button type="button" className="older" onClick={()=>change({stage:'FOLLOW',followUp:new Date(Date.now()+1800000).toISOString()})}>30 dk sonra ara</button><button type="button" onClick={()=>change({stage:'FOLLOW',followUp:new Date(Date.now()+86400000).toISOString()})}>Yarın aynı saat</button></div>}
+      {(edit.stage==='DEPOSIT'||edit.stage==='BOOKED'||edit.depositAt||edit.bookedAt)&&<>
+        <label>Kapora (USD)<input type="number" min="1" max="10000000" step="1" inputMode="numeric" value={edit.depositUsd??''} onChange={e=>change({depositUsd:e.target.value?Number(e.target.value):null})}/>
+          {edit.depositAt&&<small>{stamp(edit.depositAt)}</small>}</label>
+        <label>Toplam satış (USD)<input type="number" min="1" max="10000000" step="1" inputMode="numeric" value={edit.saleUsd??''} onChange={e=>change({saleUsd:e.target.value?Number(e.target.value):null})}/>
+          {edit.bookedAt&&<small>{stamp(edit.bookedAt)}</small>}</label>
+        <small className="wide">Toplam satışa kaporayı dahil edin. İlk durum değişikliği işlem tarihi olarak kaydedilir.</small>
+      </>}
       <label className="wide">Görüşme notları<textarea rows={4} maxLength={6000} value={edit.notes||''} onChange={e=>change({notes:e.target.value})}/></label></div>
       {edit.owner&&<small>Son düzenleme · {edit.owner} · {stamp(edit.updatedAt)}</small>}
       {me.manager&&edit.id>0&&<button type="button" className="danger" disabled={busy} onClick={()=>void remove()}>Formu sil</button>}
